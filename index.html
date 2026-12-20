@@ -16,15 +16,24 @@
 <div class="portada">
 <div class="portada-texto">
 <div class="etiqueta">CATÁLOGO INTERACTIVO</div>
-<h1>Equipa tu gimnasio <span>Míralo en 3D</span></h1>
-<p>Conoce nuestras máquinas, revisa sus características y velas en 3D antes de cotizar.</p>
+<h1>Equipa tu gimnasio <span>A tu medida</span></h1>
+<p>Conoce nuestras máquinas, revisa sus características y cotiza directo por WhatsApp.</p>
 <ul class="puntos"><li>Proyectos para casa o negocio</li><li>Entrega e instalación</li><li>Envíos a todo México</li></ul>
 <a class="btn btn-azul" href="#catalogo">Ver catálogo</a>
 </div>
-<img class="portada-foto" data-foto="fotos/hack-slide-prensa-hack.webp" alt="Prensa hack">
+<div class="portada-foto-wrap"><img class="portada-foto" data-foto="fotos/hack-slide-prensa-hack.webp" alt="Prensa hack"></div>
 </div>
+<div class="buscador-wrap"><input id="buscador" type="search" placeholder="Buscar máquina…" aria-label="Buscar máquina"></div>
 <nav class="menu" id="menu" aria-label="Secciones del catálogo"></nav>
 <main id="catalogo"></main>
+<div class="como"><h2>¿Cómo trabajamos?</h2><div class="pasos">
+<div class="paso"><span>1</span>Nos cuentas tu espacio</div><div class="paso"><span>2</span>Te asesoramos y diseñamos tu gimnasio</div><div class="paso"><span>3</span>Cotización</div><div class="paso"><span>4</span>Entrega e instalación</div></div></div>
+<div class="faq"><h2>Preguntas frecuentes</h2>
+<details><summary>¿Hacen envíos a todo México?</summary><p>Sí. Cotizamos el envío según tu estado.</p></details>
+<details><summary>¿Instalan el equipo?</summary><p>Sí. Cotizamos la instalación según el acceso al espacio: planta baja, segundo piso o más.</p></details>
+<details><summary>¿Qué tipo de equipo manejan?</summary><p>Equipo manufacturado, listo para trabajar en tu gimnasio.</p></details>
+<details><summary>¿Cómo se paga un proyecto?</summary><p>50% de anticipo y el resto el día que tu equipo sale de bodega.</p></details>
+<details><summary>¿Dan mantenimiento a equipo que no compré con ustedes?</summary><p>Sí. Damos servicio a gimnasios y empresas, aunque su equipo no sea de nosotros.</p></details></div>
 <div class="servicios"><div>
 <div class="servicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg>Asesoría y diseño de tu gimnasio</div>
 <div class="servicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>Entrega e instalación</div>
@@ -32,16 +41,17 @@
 </div></div>
 <footer><img class="logo" data-foto="img/logo-negro.png" alt="Gym Market"><h2>Tu próximo gimnasio empieza aquí</h2>
 <a class="btn btn-azul" target="_blank" rel="noopener" data-wa="Hola Gym Market, quiero cotizar mi proyecto de gimnasio.">Cotiza tu proyecto</a>
-<a class="ig" href="https://instagram.com/gym_marketslp" target="_blank" rel="noopener">@gym_marketslp</a></footer>
+<a class="ig" href="https://instagram.com/gym_marketslp" target="_blank" rel="noopener">@gym_marketslp</a><p class="pie-info">San Luis Potosí, México</p><p class="pie-info">© 2027 Gym Market</p></footer>
 <a class="wa-flotante" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp" data-wa="Hola Gym Market, quiero cotizar equipo para mi gimnasio."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg></a>
 <div class="modal" id="modal"><div class="contenido">
 <button class="cerrar" id="m-cerrar" aria-label="Cerrar">✕</button>
-<div class="modal-media" id="m-media"><img class="grande" id="m-foto" alt=""></div><p class="zoom-ayuda">Pica la foto o pellizca para hacer zoom</p>
+<div class="modal-media" id="m-media"><img class="grande" id="m-foto" alt=""><div id="visor"><p class="visor-msg">Cargando modelo 3D…</p></div><p class="zoom-ayuda"><span class="zoom-cel">Toca dos veces o pellizca para hacer zoom</span><span class="zoom-compu">Da clic en la foto para hacer zoom</span></p></div>
 <div class="modal-texto">
 <h2 id="m-nombre"></h2><p class="marca-modal" id="m-marca"></p>
 <h4>Músculos que trabaja</h4><p id="m-musculos"></p>
 <h4>Características principales</h4><div id="m-carac"></div>
 <div class="acciones">
+<button class="btn btn-azul" id="m-3d" style="display:none">Ver en 3D</button>
 <a class="btn btn-verde" id="m-wa" target="_blank" rel="noopener">Cotizar esta máquina por WhatsApp</a>
 </div></div></div></div>
 <script src="js/catalogo.js"></script><script src="js/app.js"></script>

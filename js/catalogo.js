@@ -394,8 +394,7 @@ const MAQUINAS=[
   },
  {
   "id": "discos",
-  "nombre": "Discos",
-  "marca": "Northern Lights",
+  "nombre": "Discos olímpicos",
   "seccion": "Peso libre",
   "foto": "fotos/discos.webp",
   "modelo3d": "",

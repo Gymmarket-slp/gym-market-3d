@@ -10,11 +10,11 @@ SECCIONES.forEach(sec=>{
  const a=document.createElement("a");a.href="#"+slug(sec);a.textContent=sec;a.dataset.sec=slug(sec);menu.appendChild(a);
  const s=document.createElement("section");s.id=slug(sec);
  s.innerHTML=`<h2>${sec}</h2><div class="grid"></div>`;const grid=s.querySelector(".grid");
- ms.forEach(m=>{
+ ms.forEach((m,idx)=>{
   const b=document.createElement("button");b.className="tarjeta";
-  b.innerHTML=`${m.foto?`<img loading="lazy" alt="${m.nombre}${m.marca?" "+m.marca:""}">`:`<div class="sin-foto">Foto próximamente</div>`}<h3>${m.nombre}</h3>${m.marca?`<p class="marca">${m.marca}</p>`:""}`;
+  b.innerHTML=`${m.modelo3d?`<span class="badge3d">3D</span>`:""}${m.foto?`<div class="foto-wrap"><img ${idx>=4?'loading="lazy"':""} alt="${m.nombre}${m.marca?" "+m.marca:""}"></div>`:`<div class="sin-foto">Foto próximamente</div>`}<h3>${m.nombre}</h3>${m.marca?`<p class="marca">${m.marca}</p>`:""}`;
   if(m.foto)cargarFoto(b.querySelector("img"),m.foto);
-  b.onclick=()=>abrir(m,true);grid.appendChild(b);
+  b.dataset.buscar=(m.nombre+' '+(m.marca||'')).toLowerCase();b.onclick=()=>abrir(m,true);grid.appendChild(b);
  });
  main.appendChild(s);
 });
@@ -35,6 +35,7 @@ function abrir(m,push){
  if(m.caracteristicas&&m.caracteristicas.length)
   car.innerHTML="<ul>"+m.caracteristicas.map(c=>`<li>${c}</li>`).join("")+"</ul>";
  else car.innerHTML="<p>¿Quieres más detalles de esta máquina? Escríbenos y te asesoramos.</p>";
+ document.getElementById("visor").style.display="none";document.getElementById("m-3d").style.display=m.modelo3d?"":"none";
  document.getElementById("m-wa").href=wa(`Hola Gym Market, vi la ${m.nombre}${m.marca?" "+m.marca:""} en su catálogo y quiero cotizar.`);
  modal.classList.add("abierto");document.body.style.overflow="hidden";modal.scrollTop=0;
  if(push)history.pushState({modal:true},"","#"+m.id);
@@ -83,3 +84,34 @@ if(inicial)abrir(inicial,false);
   else ultimoToque=ahora;},{passive:true});
  media.addEventListener("dblclick",e=>e.preventDefault());
 })();
+
+document.getElementById("buscador").addEventListener("input",e=>{
+ const q=e.target.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+ document.querySelectorAll(".tarjeta").forEach(t=>{
+  const txt=t.dataset.buscar.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  t.style.display=txt.includes(q)?"":"none";});
+ document.querySelectorAll("main section").forEach(s=>{
+  s.style.display=[...s.querySelectorAll(".tarjeta")].some(t=>t.style.display!=="none")?"":"none";});
+});
+// 3D listo: solo si modelo3d
+document.getElementById("m-3d").onclick=async()=>{
+ const visor=document.getElementById("visor"),foto=document.getElementById("m-foto");
+ visor.style.display="block";foto.style.display="none";
+ visor.innerHTML='<p class="visor-msg">Cargando modelo 3D…</p>';
+ try{
+  const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
+  const {OrbitControls}=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js");
+  const {GLTFLoader}=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js");
+  visor.innerHTML="";const scene=new THREE.Scene();scene.background=new THREE.Color(0xf7f9fb);
+  const cam=new THREE.PerspectiveCamera(45,visor.clientWidth/visor.clientHeight,.1,100);
+  const ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(visor.clientWidth,visor.clientHeight);visor.appendChild(ren.domElement);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x888888,1.2));
+  const luz=new THREE.DirectionalLight(0xffffff,1.5);luz.position.set(3,5,4);scene.add(luz);
+  const gltf=await new GLTFLoader().loadAsync(actual.modelo3d);
+  const box=new THREE.Box3().setFromObject(gltf.scene),centro=box.getCenter(new THREE.Vector3()),tam=box.getSize(new THREE.Vector3());
+  gltf.scene.position.sub(centro);const esc=2.4/Math.max(tam.x,tam.y,tam.z);gltf.scene.scale.setScalar(esc);
+  scene.add(gltf.scene);cam.position.set(0,1,4.5);
+  const ctl=new OrbitControls(cam,ren.domElement);ctl.enableDamping=true;
+  (function anim(){requestAnimationFrame(anim);ctl.update();ren.render(scene,cam);})();
+ }catch(err){visor.innerHTML='<p class="visor-msg">No se pudo cargar el modelo 3D. Escríbenos por WhatsApp.</p>';}
+};
