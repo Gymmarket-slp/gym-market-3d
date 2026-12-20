@@ -12,7 +12,7 @@ SECCIONES.forEach(sec=>{
  s.innerHTML=`<h2>${sec} <span class="conteo">${ms.length}</span></h2><div class="grid"></div>`;const grid=s.querySelector(".grid");
  ms.forEach((m,idx)=>{
   const b=document.createElement("button");b.className="tarjeta";
-  b.innerHTML=`${m.modelo3d?`<span class="badge3d">3D</span>`:""}${m.foto?`<div class="foto-wrap"><img ${idx>=4?'loading="lazy"':""} alt="${m.nombre}${m.marca?" "+m.marca:""}"></div>`:`<div class="sin-foto">Foto próximamente</div>`}<h3>${m.nombre}</h3>${m.marca?`<p class="marca">${m.marca}</p>`:""}`;
+  b.innerHTML=`${m.modelo3d?`<span class="badge3d">3D</span>`:""}${m.foto?`<div class="foto-wrap"><img ${idx>=4?'loading="lazy"':""} alt="${m.nombre}${m.marca?" "+m.marca:""}"></div>`:`<div class="sin-foto">Foto próximamente</div>`}<h3>${m.nombre}</h3><p class="marca">${m.marca||""}</p>`;
   if(m.foto)cargarFoto(b.querySelector("img"),m.foto);
   b.dataset.buscar=(m.nombre+' '+(m.marca||'')+' '+(m.buscar||'')).toLowerCase();b.onclick=()=>abrir(m,true);grid.appendChild(b);
  });
@@ -30,11 +30,15 @@ function abrir(m,push){
  foto.style.display=m.foto?"block":"none";if(m.foto)cargarFoto(foto,m.foto);
  document.getElementById("m-nombre").textContent=m.nombre;
  document.getElementById("m-marca").textContent=m.marca||"";
- document.getElementById("m-musculos").textContent=m.musculos;
+ const esAcc=m.tipo==="accesorio";
+ document.getElementById("m-l1-titulo").textContent=esAcc?"Para qué sirve":"Ejercicio";
+ document.getElementById("m-l1").textContent=esAcc?(m.uso||""):(m.ejercicio||"");
+ document.getElementById("m-l2-titulo").textContent=esAcc?"Se usa con":"Músculos que trabaja";
+ document.getElementById("m-l2").textContent=esAcc?(m.seUsaCon||""):(m.musculos||"");
  const car=document.getElementById("m-carac");
  if(m.caracteristicas&&m.caracteristicas.length)
   car.innerHTML="<ul>"+m.caracteristicas.map(c=>`<li>${c}</li>`).join("")+"</ul>";
- else car.innerHTML="<p>¿Quieres más detalles de esta máquina? Escríbenos y te asesoramos.</p>";
+ else car.innerHTML="";
  document.getElementById("visor").style.display="none";document.getElementById("m-3d").style.display=m.modelo3d?"":"none";
  document.getElementById("m-wa").href=wa(`Hola Gym Market, vi la ${m.nombre}${m.marca?" "+m.marca:""} en su catálogo y quiero cotizar.`);
  const otras=document.getElementById("m-otras");otras.textContent=`Ver otras máquinas de ${m.seccion}`;otras.href="#"+slug(m.seccion);
