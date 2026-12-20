@@ -115,3 +115,6 @@ footer .pie-info{color:#9ca3af;margin-top:22px;font-size:13px}
 .wa-flotante{opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s}
 .wa-flotante.visible{opacity:1;pointer-events:auto;transform:none}
 .tarjeta img{mix-blend-mode:multiply}
+/* Portada foto real gimnasio */
+.portada-foto{inset:0;right:auto;bottom:auto;width:100%;height:100%;object-fit:cover;object-position:center;opacity:1;filter:none}
+@media(min-width:860px){.portada-foto{right:auto;height:100%}}
