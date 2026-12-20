@@ -2,7 +2,7 @@
 :root{--azul:#0091F0;--oscuro:#111318;--gris:#6B7280;--verde:#25D366}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:'Open Sans',system-ui,sans-serif;color:var(--oscuro);background:#fff}
 h1,h2,h3{font-family:'Barlow Condensed','Open Sans',sans-serif;text-transform:uppercase;letter-spacing:.02em}
-header{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:1100px;height:72px;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:space-between;padding:8px 16px;z-index:50}
+header{position:fixed;top:0;left:0;right:0;width:100%;max-width:none;height:72px;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:space-between;padding:8px 16px;z-index:50}
 header img{height:58px}.btn{display:inline-block;border:0;border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none;cursor:pointer;font-size:15px}
 .btn-azul{background:var(--azul);color:#fff}.btn-verde{background:var(--verde);color:#fff;width:100%;text-align:center}
 .portada{padding:104px 20px 36px;max-width:1100px;margin:auto;display:grid;gap:24px}.portada-foto{width:100%;max-width:520px;margin:auto;aspect-ratio:1;object-fit:contain;background:#fff}@media(min-width:860px){.portada{grid-template-columns:1.1fr 1fr;align-items:center}}
@@ -118,3 +118,17 @@ footer .pie-info{color:#9ca3af;margin-top:22px;font-size:13px}
 /* Portada foto real gimnasio */
 .portada-foto{inset:0;right:auto;bottom:auto;width:100%;height:100%;object-fit:cover;object-position:center;opacity:1;filter:none}
 @media(min-width:860px){.portada-foto{right:auto;height:100%}}
+
+/* 5a version */
+header{padding-left:max(16px,calc((100% - 1100px)/2 + 16px));padding-right:max(16px,calc((100% - 1100px)/2 + 16px))}
+.portada-foto{z-index:0;filter:saturate(.9)}
+.portada:after{z-index:1;background:
+  linear-gradient(90deg,rgba(10,12,16,.88) 0%,rgba(10,12,16,.70) 45%,rgba(10,12,16,.25) 100%),
+  linear-gradient(to top,rgba(10,12,16,.85),rgba(10,12,16,0) 50%)}
+.portada-texto{z-index:2}
+.portada p{color:#fff;opacity:.85}
+@media(max-width:859px){
+  .portada:after{background:linear-gradient(to top,rgba(10,12,16,.95) 0%,rgba(10,12,16,.75) 55%,rgba(10,12,16,.35) 100%)}
+}
+.sin-resultados{text-align:center;padding:64px 20px;color:var(--gris)}
+.sin-resultados p{font-size:18px;font-weight:600;color:var(--oscuro);margin-bottom:20px}

@@ -2,6 +2,7 @@ const SECCIONES=["Pecho","Espalda","Hombro","Brazo","Pierna y glúteo","Abdomen 
 const MAQUINAS=[
  {
   "id": "press-de-pecho",
+  "buscar": "chest press",
   "nombre": "Press de pecho",
   "marca": "Hoist",
   "seccion": "Pecho",
@@ -36,6 +37,7 @@ const MAQUINAS=[
  },
  {
   "id": "press-inclinado",
+  "buscar": "incline press",
   "nombre": "Press inclinado",
   "marca": "Hammer Strength",
   "seccion": "Pecho",
@@ -46,6 +48,7 @@ const MAQUINAS=[
  },
  {
   "id": "jalon-al-pecho",
+  "buscar": "lat pulldown",
   "nombre": "Jalón al pecho",
   "marca": "Life Fitness",
   "seccion": "Espalda",
@@ -66,6 +69,7 @@ const MAQUINAS=[
  },
  {
   "id": "press-de-hombro-hoist",
+  "buscar": "shoulder press",
   "nombre": "Press de hombro",
   "marca": "Hoist",
   "seccion": "Hombro",
@@ -88,6 +92,7 @@ const MAQUINAS=[
  },
  {
   "id": "curl-de-biceps",
+  "buscar": "biceps curl",
   "nombre": "Curl de bíceps",
   "marca": "",
   "seccion": "Brazo",
@@ -108,6 +113,7 @@ const MAQUINAS=[
  },
  {
   "id": "extension-de-triceps-unilateral",
+  "buscar": "triceps extension",
   "nombre": "Extensión de tríceps unilateral",
   "marca": "Hammer Strength",
   "seccion": "Brazo",
@@ -138,6 +144,7 @@ const MAQUINAS=[
  },
  {
   "id": "prensa-hack",
+  "buscar": "hack squat, hack slide",
   "nombre": "Prensa hack",
   "marca": "",
   "seccion": "Pierna y glúteo",
@@ -148,6 +155,7 @@ const MAQUINAS=[
  },
  {
   "id": "pantorrilla-sentado",
+  "buscar": "calf, costurera",
   "nombre": "Pantorrilla sentado",
   "marca": "",
   "seccion": "Pierna y glúteo",
@@ -168,6 +176,7 @@ const MAQUINAS=[
  },
  {
   "id": "patada-de-gluteo",
+  "buscar": "glute",
   "nombre": "Patada de glúteo",
   "marca": "Life Fitness",
   "seccion": "Pierna y glúteo",
@@ -178,6 +187,7 @@ const MAQUINAS=[
  },
  {
   "id": "extension-de-pierna",
+  "buscar": "leg extension",
   "nombre": "Extensión de pierna",
   "marca": "Hoist",
   "seccion": "Pierna y glúteo",
@@ -188,6 +198,7 @@ const MAQUINAS=[
  },
  {
   "id": "prensa-de-pierna",
+  "buscar": "leg press",
   "nombre": "Prensa de pierna",
   "marca": "Hoist",
   "seccion": "Pierna y glúteo",
@@ -256,6 +267,7 @@ const MAQUINAS=[
  },
  {
   "id": "banco-de-abdominales",
+  "buscar": "ab crunch",
   "nombre": "Banco de abdominales",
   "marca": "",
   "seccion": "Abdomen y espalda baja",
@@ -266,6 +278,7 @@ const MAQUINAS=[
  },
  {
   "id": "elevacion-de-rodillas",
+  "buscar": "vertical knee raise, captain chair",
   "nombre": "Elevación de rodillas",
   "marca": "Precor",
   "seccion": "Abdomen y espalda baja",
@@ -276,6 +289,7 @@ const MAQUINAS=[
  },
  {
   "id": "caminadora",
+  "buscar": "treadmill, banda",
   "nombre": "Caminadora",
   "marca": "",
   "seccion": "Cardio",
@@ -288,6 +302,7 @@ const MAQUINAS=[
  },
  {
   "id": "eliptica",
+  "buscar": "elliptical",
   "nombre": "Elíptica",
   "marca": "",
   "seccion": "Cardio",
@@ -300,6 +315,7 @@ const MAQUINAS=[
  },
  {
   "id": "escalera-stairmaster",
+  "buscar": "stairmaster, escaladora",
   "nombre": "Escalera StairMaster",
   "marca": "",
   "seccion": "Cardio",
@@ -322,6 +338,7 @@ const MAQUINAS=[
  },
  {
   "id": "banca-ajustable",
+  "buscar": "adjustable bench",
   "nombre": "Banca ajustable",
   "marca": "Cybex",
   "seccion": "Peso libre",
@@ -342,6 +359,7 @@ const MAQUINAS=[
  },
  {
   "id": "rack-para-sentadilla",
+  "buscar": "squat rack",
   "nombre": "Rack para sentadilla",
   "marca": "",
   "seccion": "Peso libre",
@@ -352,6 +370,7 @@ const MAQUINAS=[
  },
  {
   "id": "juego-de-mancuernas-con-rack",
+  "buscar": "dumbbells, pesas",
   "nombre": "Juego de mancuernas con rack",
   "marca": "",
   "seccion": "Peso libre",
@@ -394,6 +413,7 @@ const MAQUINAS=[
   },
  {
   "id": "discos",
+  "buscar": "plates, discos, pesas",
   "nombre": "Discos olímpicos",
   "seccion": "Peso libre",
   "foto": "fotos/discos.webp",

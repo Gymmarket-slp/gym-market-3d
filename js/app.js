@@ -14,7 +14,7 @@ SECCIONES.forEach(sec=>{
   const b=document.createElement("button");b.className="tarjeta";
   b.innerHTML=`${m.modelo3d?`<span class="badge3d">3D</span>`:""}${m.foto?`<div class="foto-wrap"><img ${idx>=4?'loading="lazy"':""} alt="${m.nombre}${m.marca?" "+m.marca:""}"></div>`:`<div class="sin-foto">Foto próximamente</div>`}<h3>${m.nombre}</h3>${m.marca?`<p class="marca">${m.marca}</p>`:""}`;
   if(m.foto)cargarFoto(b.querySelector("img"),m.foto);
-  b.dataset.buscar=(m.nombre+' '+(m.marca||'')).toLowerCase();b.onclick=()=>abrir(m,true);grid.appendChild(b);
+  b.dataset.buscar=(m.nombre+' '+(m.marca||'')+' '+(m.buscar||'')).toLowerCase();b.onclick=()=>abrir(m,true);grid.appendChild(b);
  });
  main.appendChild(s);
 });
@@ -90,8 +90,11 @@ document.getElementById("buscador").addEventListener("input",e=>{
  document.querySelectorAll(".tarjeta").forEach(t=>{
   const txt=t.dataset.buscar.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
   t.style.display=txt.includes(q)?"":"none";});
+ let visibles=0;
  document.querySelectorAll("main section").forEach(s=>{
-  s.style.display=[...s.querySelectorAll(".tarjeta")].some(t=>t.style.display!=="none")?"":"none";});
+  const hay=[...s.querySelectorAll(".tarjeta")].some(t=>t.style.display!=="none");
+  if(hay)visibles++;s.style.display=hay?"":"none";});
+ document.getElementById("sin-resultados").hidden=visibles>0;
 });
 // 3D listo: solo si modelo3d
 document.getElementById("m-3d").onclick=async()=>{
