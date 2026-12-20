@@ -42,7 +42,6 @@ function abrir(m,push){
  else car.innerHTML="";
  document.getElementById("visor").style.display="none";document.getElementById("m-3d").style.display=m.modelo3d?"":"none";
  const mwa=document.getElementById("m-wa");mwa.textContent=esAcc?"Cotizar por WhatsApp":"Cotizar esta máquina por WhatsApp";mwa.href=wa(`Hola Gym Market, me interesa: ${m.nombre}${m.marca?" "+m.marca:""}. ¿Me pueden dar información y precio?`);
- const otras=document.getElementById("m-otras");otras.textContent=`Ver otras máquinas de ${m.seccion}`;otras.href="#"+slug(m.seccion);
  modal.classList.add("abierto");document.body.style.overflow="hidden";modal.scrollTop=0;
  if(push)history.pushState({modal:true},"","#"+m.id);
 }
@@ -50,9 +49,6 @@ function cerrar(){modal.classList.remove("abierto");document.body.style.overflow
 function cerrarModal(){if(history.state&&history.state.modal)history.back();else{cerrar();history.replaceState(null,"","#catalogo");}}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("abierto"))cerrarModal();});
 modal.addEventListener("click",e=>{if(e.target===modal)cerrarModal();});
-document.getElementById("m-otras").addEventListener("click",e=>{e.preventDefault();const destino=e.currentTarget.getAttribute("href");
- cerrar();history.replaceState(null,"",destino);
- const el=document.querySelector(destino);if(el)el.scrollIntoView({behavior:"smooth"});});
 document.getElementById("m-cerrar").onclick=cerrarModal;
 window.addEventListener("popstate",()=>{const m=MAQUINAS.find(x=>"#"+x.id===location.hash);if(m)abrir(m,false);else cerrar();});
 const inicial=MAQUINAS.find(x=>"#"+x.id===location.hash);

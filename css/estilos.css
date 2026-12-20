@@ -140,8 +140,6 @@ header{padding-left:max(16px,calc((100% - 1100px)/2 + 16px));padding-right:max(1
 .zoom-btn .icono-menos{display:none}
 .modal-media.zoom .zoom-btn .icono-mas{display:none}
 .modal-media.zoom .zoom-btn .icono-menos{display:block}
-.ver-otras{color:var(--gris);font-size:14px;text-align:center;text-decoration:none;display:block}
-.ver-otras:hover{text-decoration:underline}
 @media(min-width:860px){
 .modal-media{cursor:zoom-in}
 .modal-media.zoom{cursor:zoom-out}
