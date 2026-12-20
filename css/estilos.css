@@ -45,3 +45,7 @@ footer{text-align:center;padding:40px 20px 54px}footer img{height:84px}footer h2
 .marca-modal{color:var(--gris);font-weight:700;margin-top:-4px}
 .wa-flotante{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:var(--verde);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:90}
 .wa-flotante svg{width:30px;height:30px}
+.modal-media{overflow:hidden;border-radius:16px;touch-action:none;cursor:zoom-in;background:#fff}
+.modal-media img.grande{display:block;transform-origin:center center;user-select:none;-webkit-user-drag:none}
+.modal-media.zoom{cursor:grab}.modal-media.zoom:active{cursor:grabbing}
+.zoom-ayuda{font-size:13px;color:var(--gris);text-align:center;margin-top:6px}

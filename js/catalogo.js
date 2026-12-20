@@ -391,5 +391,15 @@ const MAQUINAS=[
   "caracteristicas": [
    "Almacenamiento ordenado y seguro para discos olímpicos."
   ]
+  },
+ {
+  "id": "discos",
+  "nombre": "Discos",
+  "marca": "Northern Lights",
+  "seccion": "Peso libre",
+  "foto": "fotos/discos.webp",
+  "modelo3d": "",
+  "musculos": "Todo el cuerpo (ejercicios con barra)",
+  "caracteristicas": []
  }
 ];

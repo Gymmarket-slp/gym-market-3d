@@ -34,6 +34,7 @@ const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
 document.querySelectorAll("main section").forEach(s=>obs.observe(s));
 const modal=document.getElementById("modal");let actual=null;
 function abrir(m,push){
+ if(window.resetZoom)resetZoom();
  actual=m;const foto=document.getElementById("m-foto");
  foto.style.display=m.foto?"block":"none";if(m.foto)cargarFoto(foto,m.foto);
  document.getElementById("m-nombre").textContent=m.nombre;
@@ -52,3 +53,42 @@ document.getElementById("m-cerrar").onclick=()=>{if(history.state&&history.state
 window.addEventListener("popstate",()=>{const m=MAQUINAS.find(x=>"#"+x.id===location.hash);if(m)abrir(m,false);else cerrar();});
 const inicial=MAQUINAS.find(x=>"#"+x.id===location.hash);
 if(inicial)abrir(inicial,false);
+// Zoom foto modal: pellizcar/doble toque, rueda/clic, arrastrar
+(function(){
+ const media=document.getElementById("m-media"),img=document.getElementById("m-foto");
+ if(!media||!img)return;
+ let esc=1,tx=0,ty=0;const pts=new Map();let ini=null,movido=false;
+ const aplicar=()=>{img.style.transform=`translate(${tx}px,${ty}px) scale(${esc})`;media.classList.toggle("zoom",esc>1);};
+ window.resetZoom=()=>{esc=1;tx=0;ty=0;pts.clear();ini=null;aplicar();};
+ const limitar=()=>{esc=Math.min(4,Math.max(1,esc));if(esc===1){tx=0;ty=0;}
+  const mx=media.clientWidth*(esc-1)/2+40,my=media.clientHeight*(esc-1)/2+40;
+  tx=Math.min(mx,Math.max(-mx,tx));ty=Math.min(my,Math.max(-my,ty));};
+ const centro=e=>{const r=media.getBoundingClientRect();return{x:e.clientX-r.left-r.width/2,y:e.clientY-r.top-r.height/2};};
+ media.addEventListener("wheel",e=>{e.preventDefault();const c=centro(e),antes=esc;
+  esc*=e.deltaY<0?1.15:1/1.15;limitar();
+  tx=c.x-(c.x-tx)*(esc/antes);ty=c.y-(c.y-ty)*(esc/antes);limitar();aplicar();},{passive:false});
+ media.addEventListener("pointerdown",e=>{media.setPointerCapture(e.pointerId);
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});movido=false;
+  ini={esc,tx,ty,pts:[...pts.values()]};});
+ media.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId)||!ini)return;
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const ahora=[...pts.values()];
+  if(ahora.length===2&&ini.pts.length===2){
+   const d0=Math.hypot(ini.pts[0].x-ini.pts[1].x,ini.pts[0].y-ini.pts[1].y);
+   const d1=Math.hypot(ahora[0].x-ahora[1].x,ahora[0].y-ahora[1].y);
+   esc=ini.esc*(d1/d0);movido=true;
+  }else if(ahora.length===1&&ini.pts.length===1&&esc>1){
+   tx=ini.tx+(ahora[0].x-ini.pts[0].x);ty=ini.ty+(ahora[0].y-ini.pts[0].y);
+   if(Math.hypot(ahora[0].x-ini.pts[0].x,ahora[0].y-ini.pts[0].y)>6)movido=true;
+  }
+  limitar();aplicar();});
+ const soltar=e=>{const eraToque=pts.size===1&&!movido;pts.delete(e.pointerId);
+  ini=pts.size?{esc,tx,ty,pts:[...pts.values()]}:null;
+  if(eraToque&&e.pointerType!=="mouse"){/* doble toque abajo */}
+  if(eraToque&&e.pointerType==="mouse"){esc=esc>1?1:2.5;limitar();aplicar();}};
+ media.addEventListener("pointerup",soltar);media.addEventListener("pointercancel",soltar);
+ let ultimoToque=0;
+ media.addEventListener("touchend",e=>{if(e.touches.length)return;const ahora=Date.now();
+  if(ahora-ultimoToque<320&&!movido){esc=esc>1?1:2.5;limitar();aplicar();ultimoToque=0;}
+  else ultimoToque=ahora;},{passive:true});
+ media.addEventListener("dblclick",e=>e.preventDefault());
+})();
