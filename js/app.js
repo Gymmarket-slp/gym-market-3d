@@ -1,67 +1,54 @@
-
-const WHATSAPP = "524444163561";
-const wa = m => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;
+const WHATSAPP="524444163561";
+const wa=m=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;
 document.querySelectorAll("[data-wa]").forEach(a=>a.href=wa(a.dataset.wa));
-const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-");
-const menu=document.getElementById("menu"), main=document.getElementById("catalogo");
+const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+async function cargarFoto(img,path){
+ img.onerror=async()=>{img.onerror=null;
+  try{const r=await fetch(path+".b64.txt");if(!r.ok)throw 0;const b=await r.text();
+   const bin=atob(b.trim());const arr=new Uint8Array(bin.length);
+   for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+   img.src=URL.createObjectURL(new Blob([arr],{type:path.endsWith(".png")?"image/png":"image/webp"}));
+  }catch(e){img.alt="Foto próximamente";}
+ };
+ img.src=path;
+}
+document.querySelectorAll("img[data-foto]").forEach(i=>cargarFoto(i,i.dataset.foto));
+const menu=document.getElementById("menu"),main=document.getElementById("catalogo");
 SECCIONES.forEach(sec=>{
- const ms=MAQUINAS.filter(m=>m.seccion===sec); if(!ms.length) return;
- const a=document.createElement("a"); a.href="#"+slug(sec); a.textContent=sec; menu.appendChild(a);
- const s=document.createElement("section"); s.id=slug(sec);
- s.innerHTML=`<h2>${sec}</h2><div class="grid"></div>`;
- const grid=s.querySelector(".grid");
+ const ms=MAQUINAS.filter(m=>m.seccion===sec);if(!ms.length)return;
+ const a=document.createElement("a");a.href="#"+slug(sec);a.textContent=sec;a.dataset.sec=slug(sec);menu.appendChild(a);
+ const s=document.createElement("section");s.id=slug(sec);
+ s.innerHTML=`<h2>${sec}</h2><div class="grid"></div>`;const grid=s.querySelector(".grid");
  ms.forEach(m=>{
-  const b=document.createElement("button"); b.className="tarjeta";
-  b.innerHTML=`${m.modelo3d?'<span class="badge3d">3D</span>':''}${m.foto?`<img loading="lazy" src="${m.foto}" alt="${m.nombre}">`:`<div class="sin-foto">Foto próximamente</div>`}<h3>${m.nombre}</h3>`;
-  b.onclick=()=>abrir(m); grid.appendChild(b);
+  const b=document.createElement("button");b.className="tarjeta";
+  b.innerHTML=`${m.foto?`<img loading="lazy" alt="${m.nombre}${m.marca?" "+m.marca:""}">`:`<div class="sin-foto">Foto próximamente</div>`}<h3>${m.nombre}</h3>${m.marca?`<p class="marca">${m.marca}</p>`:""}`;
+  if(m.foto)cargarFoto(b.querySelector("img"),m.foto);
+  b.onclick=()=>abrir(m,true);grid.appendChild(b);
  });
  main.appendChild(s);
 });
-const modal=document.getElementById("modal"); let actual=null, visorCargado=false;
-function abrir(m){ actual=m;
- document.getElementById("m-foto").style.display=m.foto?"block":"none";
- if(m.foto) document.getElementById("m-foto").src=m.foto;
- document.getElementById("visor").style.display="none";
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
+ menu.querySelectorAll("a").forEach(a=>a.classList.toggle("activo",a.dataset.sec===e.target.id));
+ const act=menu.querySelector("a.activo");if(act)act.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});
+}})},{rootMargin:"-35% 0px -55% 0px"});
+document.querySelectorAll("main section").forEach(s=>obs.observe(s));
+const modal=document.getElementById("modal");let actual=null;
+function abrir(m,push){
+ actual=m;const foto=document.getElementById("m-foto");
+ foto.style.display=m.foto?"block":"none";if(m.foto)cargarFoto(foto,m.foto);
  document.getElementById("m-nombre").textContent=m.nombre;
- document.getElementById("m-musculos").textContent=m.musculos||"Pregúntanos por esta máquina.";
- document.getElementById("m-carac").innerHTML=(m.caracteristicas&&m.caracteristicas.length?m.caracteristicas:["Pregúntanos por esta máquina."]).map(c=>`<li>${c}</li>`).join("");
- const b3=document.getElementById("m-3d"); b3.style.display=m.modelo3d?"block":"none";
- document.getElementById("m-wa").href=wa(`Hola Gym Market, vi la ${m.nombre} en su catálogo y quiero cotizar.`);
- modal.classList.add("abierto"); document.body.style.overflow="hidden";
- history.pushState({modal:true},"","#"+m.id);
+ document.getElementById("m-marca").textContent=m.marca||"";
+ document.getElementById("m-musculos").textContent=m.musculos;
+ const car=document.getElementById("m-carac");
+ if(m.caracteristicas&&m.caracteristicas.length)
+  car.innerHTML="<ul>"+m.caracteristicas.map(c=>`<li>${c}</li>`).join("")+"</ul>";
+ else car.innerHTML="<p>¿Quieres más detalles de esta máquina? Escríbenos y te asesoramos.</p>";
+ document.getElementById("m-wa").href=wa(`Hola Gym Market, vi la ${m.nombre}${m.marca?" "+m.marca:""} en su catálogo y quiero cotizar.`);
+ modal.classList.add("abierto");document.body.style.overflow="hidden";modal.scrollTop=0;
+ if(push)history.pushState({modal:true},"","#"+m.id);
 }
-function cerrar(){ modal.classList.remove("abierto"); document.body.style.overflow=""; }
-document.getElementById("m-cerrar").onclick=()=>history.back();
-window.addEventListener("popstate",cerrar);
-// Visor 3D: solo se carga al tocar Ver en 3D
-document.getElementById("m-3d").onclick=async()=>{
- const v=document.getElementById("visor");
- document.getElementById("m-foto").style.display="none"; v.style.display="block";
- if(!visorCargado){ visorCargado=true;
-  await cargarScript("https://unpkg.com/three@0.147.0/build/three.min.js");
-  await cargarScript("https://unpkg.com/three@0.147.0/examples/js/loaders/GLTFLoader.js").catch(()=>{});
- }
- iniciarVisor(v,"modelos/"+actual.modelo3d);
-};
-function cargarScript(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});}
-function iniciarVisor(el,url){
- el.innerHTML="";
- const scene=new THREE.Scene(); scene.background=new THREE.Color(0xf7f9fb);
- const cam=new THREE.PerspectiveCamera(45,el.clientWidth/el.clientHeight,.1,100); cam.position.set(2.4,1.6,3.2);
- const ren=new THREE.WebGLRenderer({antialias:true}); ren.setSize(el.clientWidth,el.clientHeight); el.appendChild(ren.domElement);
- scene.add(new THREE.HemisphereLight(0xffffff,0xcccccc,1.1));
- const d=new THREE.DirectionalLight(0xffffff,1.4); d.position.set(3,5,4); scene.add(d);
- let modelo=null,auto=true,rx=.25,ry=.6,dist=4.2;
- new THREE.GLTFLoader().load(url,g=>{modelo=g.scene;scene.add(modelo);});
- let drag=false,px=0,py=0,pinch=0;
- el.onpointerdown=e=>{drag=true;px=e.clientX;py=e.clientY;auto=false;};
- el.onpointerup=()=>drag=false;
- el.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-px)*.01;rx+=(e.clientY-py)*.01;rx=Math.max(-.2,Math.min(1.2,rx));px=e.clientX;py=e.clientY;};
- el.onwheel=e=>{e.preventDefault();dist=Math.max(1.6,Math.min(8,dist+e.deltaY*.01));};
- el.ontouchmove=e=>{if(e.touches.length===2){const t=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)dist=Math.max(1.6,Math.min(8,dist-(t-pinch)*.01));pinch=t;}};
- (function anim(){requestAnimationFrame(anim);if(auto)ry+=.008;
-  cam.position.set(Math.sin(ry)*Math.cos(rx)*dist,Math.sin(rx)*dist+0.6,Math.cos(ry)*Math.cos(rx)*dist);cam.lookAt(0,.6,0);
-  ren.render(scene,cam);})();
- const b=document.createElement("button");b.textContent="Giro automático";b.className="btn btn-azul";b.style.margin="10px";
- b.onclick=()=>auto=!auto; el.appendChild(b);
-}
+function cerrar(){modal.classList.remove("abierto");document.body.style.overflow="";}
+document.getElementById("m-cerrar").onclick=()=>{if(history.state&&history.state.modal)history.back();else{cerrar();history.replaceState(null,"","#catalogo");}};
+window.addEventListener("popstate",()=>{const m=MAQUINAS.find(x=>"#"+x.id===location.hash);if(m)abrir(m,false);else cerrar();});
+const inicial=MAQUINAS.find(x=>"#"+x.id===location.hash);
+if(inicial)abrir(inicial,false);
