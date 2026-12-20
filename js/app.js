@@ -12,17 +12,18 @@ SECCIONES.forEach(sec=>{
  s.innerHTML=`<h2>${sec} <span class="conteo">${ms.length}</span></h2><div class="grid"></div>`;const grid=s.querySelector(".grid");
  ms.forEach((m,idx)=>{
   const b=document.createElement("button");b.className="tarjeta";
-  b.innerHTML=`${m.modelo3d?`<span class="badge3d">3D</span>`:""}${m.foto?`<div class="foto-wrap"><img ${idx>=4?'loading="lazy"':""} alt="${m.nombre}${m.marca?" "+m.marca:""}"></div>`:`<div class="sin-foto">Foto próximamente</div>`}<h3>${m.nombre}</h3><p class="marca">${m.marca||""}</p>`;
+  b.innerHTML=`${m.modelo3d?`<span class="badge3d">3D</span>`:""}${m.foto?`<div class="foto-wrap"><img width="1200" height="1200" ${idx>=4?'loading="lazy"':""} alt="${m.nombre}${m.marca?" "+m.marca:""}"></div>`:`<div class="sin-foto">Foto próximamente</div>`}<h3>${m.nombre}</h3><p class="marca">${m.marca||""}</p>`;
   if(m.foto)cargarFoto(b.querySelector("img"),m.foto);
   b.dataset.buscar=(m.nombre+' '+(m.marca||'')+' '+(m.buscar||'')).toLowerCase();b.onclick=()=>abrir(m,true);grid.appendChild(b);
  });
  main.appendChild(s);
 });
-const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!document.getElementById("buscador").value.trim()){
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(scrollY<main.offsetTop-innerHeight*0.45){menu.querySelectorAll("a").forEach(a=>a.classList.remove("activo"));return;}if(e.isIntersecting&&!document.getElementById("buscador").value.trim()){
  menu.querySelectorAll("a").forEach(a=>a.classList.toggle("activo",a.dataset.sec===e.target.id));
  const act=menu.querySelector("a.activo");if(act)act.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});
 }})},{rootMargin:"-35% 0px -55% 0px"});
 document.querySelectorAll("main section").forEach(s=>obs.observe(s));
+addEventListener("scroll",()=>{if(scrollY<main.offsetTop-innerHeight*0.45)menu.querySelectorAll("a").forEach(a=>a.classList.remove("activo"));},{passive:true});
 const modal=document.getElementById("modal");let actual=null;
 function abrir(m,push){
  if(window.resetZoom)resetZoom();
@@ -40,7 +41,7 @@ function abrir(m,push){
   car.innerHTML="<ul>"+m.caracteristicas.map(c=>`<li>${c}</li>`).join("")+"</ul>";
  else car.innerHTML="";
  document.getElementById("visor").style.display="none";document.getElementById("m-3d").style.display=m.modelo3d?"":"none";
- document.getElementById("m-wa").href=wa(`Hola Gym Market, vi la ${m.nombre}${m.marca?" "+m.marca:""} en su catálogo y quiero cotizar.`);
+ const mwa=document.getElementById("m-wa");mwa.textContent=esAcc?"Cotizar por WhatsApp":"Cotizar esta máquina por WhatsApp";mwa.href=wa(`Hola Gym Market, me interesa: ${m.nombre}${m.marca?" "+m.marca:""}. ¿Me pueden dar información y precio?`);
  const otras=document.getElementById("m-otras");otras.textContent=`Ver otras máquinas de ${m.seccion}`;otras.href="#"+slug(m.seccion);
  modal.classList.add("abierto");document.body.style.overflow="hidden";modal.scrollTop=0;
  if(push)history.pushState({modal:true},"","#"+m.id);

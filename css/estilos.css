@@ -97,7 +97,7 @@ section h2,.como h2,.faq h2{font-size:27px;border-left:0;padding-left:0}
 .pasos{grid-template-columns:1fr 1fr}
 @media(min-width:700px){.pasos{grid-template-columns:repeat(4,1fr)}}
 .paso{background:none;border-radius:0;padding:0;font-weight:600}
-.paso span{display:block;width:auto;height:auto;background:none;color:var(--azul);font-family:'Barlow Condensed';font-size:28px;margin-bottom:6px}
+.paso span{display:block;width:auto;height:auto;background:none;color:var(--azul);font-family:'Barlow Condensed','Open Sans',system-ui,sans-serif;font-size:28px;margin-bottom:6px}
 .como-nota{color:var(--gris);margin-top:28px}
 .faq{padding-bottom:80px}
 .faq details{border:0;border-bottom:1px solid #ECEEF1;border-radius:0;padding:18px 0;margin:0}
@@ -172,3 +172,10 @@ footer img.logo{height:44px;width:auto}
 .tarjeta .marca{color:var(--gris);font-size:13px;line-height:1.3;min-height:17px}
 .tarjeta:not(:has(.marca)) h3{padding-bottom:2px}
 .modal h2{font-family:'Open Sans',system-ui,sans-serif;text-transform:none;font-weight:700;letter-spacing:0}
+
+@media(min-width:860px){
+.portada h1{font-size:clamp(64px,5.6vw,100px);line-height:.9;margin-bottom:18px}
+.portada p{font-size:clamp(17px,1.3vw,21px)}
+.portada-btns .btn{font-size:17px;padding:15px 28px}
+.portada-texto{padding-right:32px}
+}
