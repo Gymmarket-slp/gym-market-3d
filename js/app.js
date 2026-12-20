@@ -6,10 +6,10 @@ function cargarFoto(img,path){img.onerror=()=>{img.onerror=null;img.alt="Foto pr
 document.querySelectorAll("img[data-foto]").forEach(i=>cargarFoto(i,i.dataset.foto));
 const menu=document.getElementById("menu"),main=document.getElementById("catalogo");
 SECCIONES.forEach(sec=>{
- const ms=MAQUINAS.filter(m=>m.seccion===sec);if(!ms.length)return;
+ const ms=MAQUINAS.filter(m=>m.seccion===sec&&m.foto);if(!ms.length)return;
  const a=document.createElement("a");a.href="#"+slug(sec);a.textContent=sec;a.dataset.sec=slug(sec);menu.appendChild(a);
  const s=document.createElement("section");s.id=slug(sec);
- s.innerHTML=`<h2>${sec}</h2><div class="grid"></div>`;const grid=s.querySelector(".grid");
+ s.innerHTML=`<h2>${sec} <span class="conteo">${ms.length}</span></h2><div class="grid"></div>`;const grid=s.querySelector(".grid");
  ms.forEach((m,idx)=>{
   const b=document.createElement("button");b.className="tarjeta";
   b.innerHTML=`${m.modelo3d?`<span class="badge3d">3D</span>`:""}${m.foto?`<div class="foto-wrap"><img ${idx>=4?'loading="lazy"':""} alt="${m.nombre}${m.marca?" "+m.marca:""}"></div>`:`<div class="sin-foto">Foto próximamente</div>`}<h3>${m.nombre}</h3>${m.marca?`<p class="marca">${m.marca}</p>`:""}`;
@@ -115,3 +115,5 @@ document.getElementById("m-3d").onclick=async()=>{
   (function anim(){requestAnimationFrame(anim);ctl.update();ren.render(scene,cam);})();
  }catch(err){visor.innerHTML='<p class="visor-msg">No se pudo cargar el modelo 3D. Escríbenos por WhatsApp.</p>';}
 };
+
+const waF=document.querySelector(".wa-flotante");const waScroll=()=>waF.classList.toggle("visible",scrollY>window.innerHeight*0.55);addEventListener("scroll",waScroll,{passive:true});waScroll();

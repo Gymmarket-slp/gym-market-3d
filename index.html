@@ -12,36 +12,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilos.css">
 </head><body>
-<header><img class="logo" data-foto="img/logo-negro.png" alt="Gym Market"><div class="header-acciones"><a class="btn btn-azul" target="_blank" rel="noopener" data-wa="Hola Gym Market, quiero cotizar equipo para mi gimnasio.">Cotizar</a></div></header>
+<header><img class="logo" data-foto="img/logo-negro.png" alt="Gym Market"><nav class="header-nav"><a href="#catalogo">Catálogo</a><a href="#como">Cómo trabajamos</a><a href="#preguntas">Preguntas</a></nav><div class="header-acciones"><a class="btn btn-azul" target="_blank" rel="noopener" data-wa="Hola Gym Market, quiero cotizar equipo para mi gimnasio.">Cotizar</a></div></header>
 <div class="portada">
+<img class="portada-foto" data-foto="img/portada-prensa.webp" alt="Prensa hack">
 <div class="portada-texto">
-<div class="etiqueta">CATÁLOGO INTERACTIVO</div>
-<h1>Equipa tu gimnasio <span>A tu medida</span></h1>
-<p>Conoce nuestras máquinas, revisa sus características y cotiza directo por WhatsApp.</p>
-<ul class="puntos"><li>Proyectos para casa o negocio</li><li>Entrega e instalación</li><li>Envíos a todo México</li></ul>
-<a class="btn btn-azul" href="#catalogo">Ver catálogo</a>
-</div>
-<div class="portada-foto-wrap"><img class="portada-foto" data-foto="fotos/hack-slide-prensa-hack.webp" alt="Prensa hack"></div>
-</div>
-<div class="buscador-wrap"><input id="buscador" type="search" placeholder="Buscar máquina…" aria-label="Buscar máquina"></div>
-<nav class="menu" id="menu" aria-label="Secciones del catálogo"></nav>
+<h1>Equipo para gimnasio</h1>
+<p>Para casa o negocio · San Luis Potosí · Envíos a todo México</p>
+<div class="portada-btns"><a class="btn btn-azul" href="#catalogo">Ver catálogo</a><a class="btn btn-borde" target="_blank" rel="noopener" data-wa="Hola Gym Market, quiero cotizar equipo para mi gimnasio.">Cotizar por WhatsApp</a></div>
+</div></div>
+<div class="barra-catalogo"><div class="buscador-wrap"><input id="buscador" type="search" placeholder="Buscar máquina…" aria-label="Buscar máquina"></div>
+<nav class="menu" id="menu" aria-label="Secciones del catálogo"></nav></div>
 <main id="catalogo"></main>
-<div class="como"><h2>¿Cómo trabajamos?</h2><div class="pasos">
-<div class="paso"><span>1</span>Nos cuentas tu espacio</div><div class="paso"><span>2</span>Te asesoramos y diseñamos tu gimnasio</div><div class="paso"><span>3</span>Cotización</div><div class="paso"><span>4</span>Entrega e instalación</div></div></div>
-<div class="faq"><h2>Preguntas frecuentes</h2>
+<div class="como" id="como"><h2>¿Cómo trabajamos?</h2><div class="pasos">
+<div class="paso"><span>1</span>Nos cuentas tu espacio</div><div class="paso"><span>2</span>Te asesoramos y diseñamos tu gimnasio</div><div class="paso"><span>3</span>Cotización</div><div class="paso"><span>4</span>Entrega e instalación</div></div><p class="como-nota">También damos mantenimiento, incluso a equipo de otras marcas.</p></div>
+<div class="faq" id="preguntas"><h2>Preguntas frecuentes</h2>
 <details><summary>¿Hacen envíos a todo México?</summary><p>Sí. Cotizamos el envío según tu estado.</p></details>
 <details><summary>¿Instalan el equipo?</summary><p>Sí. Cotizamos la instalación según el acceso al espacio: planta baja, segundo piso o más.</p></details>
 <details><summary>¿Qué tipo de equipo manejan?</summary><p>Equipo manufacturado, listo para trabajar en tu gimnasio.</p></details>
 <details><summary>¿Cómo se paga un proyecto?</summary><p>50% de anticipo y el resto el día que tu equipo sale de bodega.</p></details>
 <details><summary>¿Dan mantenimiento a equipo que no compré con ustedes?</summary><p>Sí. Damos servicio a gimnasios y empresas, aunque su equipo no sea de nosotros.</p></details></div>
-<div class="servicios"><div>
-<div class="servicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg>Asesoría y diseño de tu gimnasio</div>
-<div class="servicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>Entrega e instalación</div>
-<div class="servicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-3 3 1 2.4 2.4 1a4 4 0 0 1-5.3 4L7 21.6a2 2 0 0 1-2.8-2.8l8.3-8.3a4 4 0 0 1 2-4Z"/></svg>Mantenimiento, también a equipo de otras marcas</div>
-</div></div>
-<footer><img class="logo" data-foto="img/logo-negro.png" alt="Gym Market"><h2>Tu próximo gimnasio empieza aquí</h2>
+<footer><img class="logo" data-foto="img/logo-blanco.png" alt="Gym Market">
+<p class="pie-linea">Equipo para gimnasio · San Luis Potosí, México</p>
+<div class="pie-iconos">
+<a href="https://instagram.com/gym_marketslp" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+<a target="_blank" rel="noopener" aria-label="WhatsApp" data-wa="Hola Gym Market, quiero cotizar equipo para mi gimnasio."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .5c-.8-.5-1.5-1.2-2-2l.5-1-1-2Z"/></svg></a>
+</div>
 <a class="btn btn-azul" target="_blank" rel="noopener" data-wa="Hola Gym Market, quiero cotizar mi proyecto de gimnasio.">Cotiza tu proyecto</a>
-<a class="ig" href="https://instagram.com/gym_marketslp" target="_blank" rel="noopener">@gym_marketslp</a><p class="pie-info">San Luis Potosí, México</p><p class="pie-info">© 2027 Gym Market</p></footer>
+<p class="pie-info">© 2027 Gym Market</p></footer>
 <a class="wa-flotante" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp" data-wa="Hola Gym Market, quiero cotizar equipo para mi gimnasio."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg></a>
 <div class="modal" id="modal"><div class="contenido">
 <button class="cerrar" id="m-cerrar" aria-label="Cerrar">✕</button>
