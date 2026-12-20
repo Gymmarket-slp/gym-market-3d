@@ -92,3 +92,11 @@ if(inicial)abrir(inicial,false);
   else ultimoToque=ahora;},{passive:true});
  media.addEventListener("dblclick",e=>e.preventDefault());
 })();
+// Modo blanco / oscuro, recuerda elección
+(function(){const b=document.getElementById("tema-btn");if(!b)return;
+ const pintar=()=>b.textContent=document.documentElement.dataset.tema==="oscuro"?"☀️":"🌙";
+ pintar();
+ b.onclick=()=>{const oscuro=document.documentElement.dataset.tema!=="oscuro";
+  if(oscuro)document.documentElement.dataset.tema="oscuro";else delete document.documentElement.dataset.tema;
+  try{localStorage.setItem("gymmarket-tema",oscuro?"oscuro":"blanco")}catch(e){}
+  pintar();};})();
