@@ -2,16 +2,7 @@ const WHATSAPP="524444163561";
 const wa=m=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;
 document.querySelectorAll("[data-wa]").forEach(a=>a.href=wa(a.dataset.wa));
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-async function cargarFoto(img,path){
- img.onerror=async()=>{img.onerror=null;
-  try{const r=await fetch(path+".b64.txt");if(!r.ok)throw 0;const b=await r.text();
-   const bin=atob(b.trim());const arr=new Uint8Array(bin.length);
-   for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
-   img.src=URL.createObjectURL(new Blob([arr],{type:path.endsWith(".png")?"image/png":"image/webp"}));
-  }catch(e){img.alt="Foto próximamente";}
- };
- img.src=path;
-}
+function cargarFoto(img,path){img.onerror=()=>{img.onerror=null;img.alt="Foto próximamente";};img.src=path;}
 document.querySelectorAll("img[data-foto]").forEach(i=>cargarFoto(i,i.dataset.foto));
 const menu=document.getElementById("menu"),main=document.getElementById("catalogo");
 SECCIONES.forEach(sec=>{
