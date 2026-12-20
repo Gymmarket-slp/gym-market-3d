@@ -12,7 +12,7 @@ SECCIONES.forEach(sec=>{
  s.innerHTML=`<h2>${sec} <span class="conteo">${ms.length}</span></h2><div class="grid"></div>`;const grid=s.querySelector(".grid");
  ms.forEach((m,idx)=>{
   const b=document.createElement("button");b.className="tarjeta";
-  b.innerHTML=`${m.modelo3d?`<span class="badge3d">3D</span>`:""}${m.foto?`<div class="foto-wrap"><img width="1200" height="1200" ${idx>=4?'loading="lazy"':""} alt="${m.nombre}${m.marca?" "+m.marca:""}"></div>`:`<div class="sin-foto">Foto próximamente</div>`}<h3>${m.nombre}</h3><p class="marca">${m.marca||""}</p>`;
+  b.innerHTML=`${m.modelo3d?`<span class="badge3d">3D</span>`:""}${m.foto?`<div class="foto-wrap"><img ${idx>=4?'loading="lazy"':""} alt="${m.nombre}${m.marca?" "+m.marca:""}"></div>`:`<div class="sin-foto">Foto próximamente</div>`}<h3>${m.nombre}</h3><p class="marca">${m.marca||""}</p>`;
   if(m.foto)cargarFoto(b.querySelector("img"),m.foto);
   b.dataset.buscar=(m.nombre+' '+(m.marca||'')+' '+(m.buscar||'')).toLowerCase();b.onclick=()=>abrir(m,true);grid.appendChild(b);
  });
