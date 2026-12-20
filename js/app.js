@@ -18,7 +18,7 @@ SECCIONES.forEach(sec=>{
  });
  main.appendChild(s);
 });
-const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!document.getElementById("buscador").value.trim()){
  menu.querySelectorAll("a").forEach(a=>a.classList.toggle("activo",a.dataset.sec===e.target.id));
  const act=menu.querySelector("a.activo");if(act)act.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});
 }})},{rootMargin:"-35% 0px -55% 0px"});
@@ -37,11 +37,18 @@ function abrir(m,push){
  else car.innerHTML="<p>¿Quieres más detalles de esta máquina? Escríbenos y te asesoramos.</p>";
  document.getElementById("visor").style.display="none";document.getElementById("m-3d").style.display=m.modelo3d?"":"none";
  document.getElementById("m-wa").href=wa(`Hola Gym Market, vi la ${m.nombre}${m.marca?" "+m.marca:""} en su catálogo y quiero cotizar.`);
+ const otras=document.getElementById("m-otras");otras.textContent=`Ver otras máquinas de ${m.seccion}`;otras.href="#"+slug(m.seccion);
  modal.classList.add("abierto");document.body.style.overflow="hidden";modal.scrollTop=0;
  if(push)history.pushState({modal:true},"","#"+m.id);
 }
-function cerrar(){modal.classList.remove("abierto");document.body.style.overflow="";}
-document.getElementById("m-cerrar").onclick=()=>{if(history.state&&history.state.modal)history.back();else{cerrar();history.replaceState(null,"","#catalogo");}};
+function cerrar(){modal.classList.remove("abierto");document.body.style.overflow="";if(window.resetZoom)resetZoom();}
+function cerrarModal(){if(history.state&&history.state.modal)history.back();else{cerrar();history.replaceState(null,"","#catalogo");}}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("abierto"))cerrarModal();});
+modal.addEventListener("click",e=>{if(e.target===modal)cerrarModal();});
+document.getElementById("m-otras").addEventListener("click",e=>{e.preventDefault();const destino=e.currentTarget.getAttribute("href");
+ cerrar();history.replaceState(null,"",destino);
+ const el=document.querySelector(destino);if(el)el.scrollIntoView({behavior:"smooth"});});
+document.getElementById("m-cerrar").onclick=cerrarModal;
 window.addEventListener("popstate",()=>{const m=MAQUINAS.find(x=>"#"+x.id===location.hash);if(m)abrir(m,false);else cerrar();});
 const inicial=MAQUINAS.find(x=>"#"+x.id===location.hash);
 if(inicial)abrir(inicial,false);
@@ -52,6 +59,9 @@ if(inicial)abrir(inicial,false);
  let esc=1,tx=0,ty=0;const pts=new Map();let ini=null,movido=false;
  const aplicar=()=>{img.style.transform=`translate(${tx}px,${ty}px) scale(${esc})`;media.classList.toggle("zoom",esc>1);};
  window.resetZoom=()=>{esc=1;tx=0;ty=0;pts.clear();ini=null;aplicar();};
+ const zbtn=document.getElementById("m-zoom");
+ if(zbtn){zbtn.addEventListener("pointerdown",e=>e.stopPropagation());
+  zbtn.addEventListener("click",e=>{e.stopPropagation();esc=esc>1?1:2.5;limitar();aplicar();});}
  const limitar=()=>{esc=Math.min(4,Math.max(1,esc));if(esc===1){tx=0;ty=0;}
   const mx=media.clientWidth*(esc-1)/2+40,my=media.clientHeight*(esc-1)/2+40;
   tx=Math.min(mx,Math.max(-mx,tx));ty=Math.min(my,Math.max(-my,ty));};
@@ -95,6 +105,7 @@ document.getElementById("buscador").addEventListener("input",e=>{
   const hay=[...s.querySelectorAll(".tarjeta")].some(t=>t.style.display!=="none");
   if(hay)visibles++;s.style.display=hay?"":"none";});
  document.getElementById("sin-resultados").hidden=visibles>0;
+ if(q)menu.querySelectorAll("a").forEach(x=>x.classList.remove("activo"));
 });
 // 3D listo: solo si modelo3d
 document.getElementById("m-3d").onclick=async()=>{

@@ -35,6 +35,7 @@
 <footer><img class="logo" data-foto="img/logo-blanco.png" alt="Gym Market">
 <p class="pie-linea">Equipo para gimnasio · San Luis Potosí, México</p>
 <div class="pie-iconos">
+<a id="pie-facebook" href="#" target="_blank" rel="noopener" aria-label="Facebook" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H6.5v3H9v9h3v-9h2.6l.4-3H12V6.8c0-.5.4-.8.9-.8H15Z"/></svg></a>
 <a href="https://instagram.com/gym_marketslp" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
 <a target="_blank" rel="noopener" aria-label="WhatsApp" data-wa="Hola Gym Market, quiero cotizar equipo para mi gimnasio."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .5c-.8-.5-1.5-1.2-2-2l.5-1-1-2Z"/></svg></a>
 </div>
@@ -43,7 +44,7 @@
 <a class="wa-flotante" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp" data-wa="Hola Gym Market, quiero cotizar equipo para mi gimnasio."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg></a>
 <div class="modal" id="modal"><div class="contenido">
 <button class="cerrar" id="m-cerrar" aria-label="Cerrar">✕</button>
-<div class="modal-media" id="m-media"><img class="grande" id="m-foto" alt=""><div id="visor"><p class="visor-msg">Cargando modelo 3D…</p></div><p class="zoom-ayuda"><span class="zoom-cel">Toca dos veces o pellizca para hacer zoom</span><span class="zoom-compu">Da clic en la foto para hacer zoom</span></p></div>
+<div class="modal-media" id="m-media"><img class="grande" id="m-foto" alt=""><div id="visor"><p class="visor-msg">Cargando modelo 3D…</p></div><button class="zoom-btn" id="m-zoom" type="button" aria-label="Hacer zoom a la foto"><svg class="icono-mas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 8v5M8 10.5h5"/></svg><svg class="icono-menos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5h5"/></svg></button></div>
 <div class="modal-texto">
 <h2 id="m-nombre"></h2><p class="marca-modal" id="m-marca"></p>
 <h4>Músculos que trabaja</h4><p id="m-musculos"></p>
@@ -51,6 +52,7 @@
 <div class="acciones">
 <button class="btn btn-azul" id="m-3d" style="display:none">Ver en 3D</button>
 <a class="btn btn-verde" id="m-wa" target="_blank" rel="noopener">Cotizar esta máquina por WhatsApp</a>
+<a class="ver-otras" id="m-otras" href="#catalogo"></a>
 </div></div></div></div>
 <script src="js/catalogo.js"></script><script src="js/app.js"></script>
 </body></html>
