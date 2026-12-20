@@ -50,18 +50,5 @@ footer{text-align:center;padding:40px 20px 54px}footer img{height:84px}footer h2
 .modal-media.zoom{cursor:grab}.modal-media.zoom:active{cursor:grabbing}
 .zoom-ayuda{font-size:13px;color:var(--gris);text-align:center;margin-top:6px}
 .header-acciones{display:flex;align-items:center;gap:10px}
-.tema-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid #e5e7eb;background:#fff;font-size:20px;cursor:pointer;line-height:1}
-html[data-tema="oscuro"] body{background:#111318;color:#f3f4f6}
-html[data-tema="oscuro"] header,html[data-tema="oscuro"] .menu{background:#171a21}
-html[data-tema="oscuro"] .tema-btn{background:#232833;border-color:#343b49}
-html[data-tema="oscuro"] .menu a{color:#f3f4f6;border-color:#343b49}
-html[data-tema="oscuro"] .portada p,html[data-tema="oscuro"] .zoom-ayuda{color:#aeb6c2}
-html[data-tema="oscuro"] .portada-foto{border-radius:20px}
-html[data-tema="oscuro"] .tarjeta{background:#fff;color:#111318;border-color:#fff}
-html[data-tema="oscuro"] .servicios{background:#171a21}
-html[data-tema="oscuro"] .servicio{background:#232833;color:#f3f4f6}
-html[data-tema="oscuro"] .modal{background:#111318;color:#f3f4f6}
-@media(min-width:700px){html[data-tema="oscuro"] .modal{background:rgba(0,0,0,.72)}html[data-tema="oscuro"] .modal .contenido{background:#171a21}}
-html[data-tema="oscuro"] .modal-media,html[data-tema="oscuro"] .modal img.grande{background:#fff}
 
-.logo-oscuro{display:none}html[data-tema="oscuro"] .logo-claro{display:none}html[data-tema="oscuro"] .logo-oscuro{display:block}footer .logo{margin:auto}
+footer .logo{margin:auto}
