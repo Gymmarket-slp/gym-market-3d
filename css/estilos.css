@@ -1,0 +1,36 @@
+
+:root{--azul:#0091F0;--oscuro:#111318;--gris:#6B7280;--verde:#25D366}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:'Open Sans',system-ui,sans-serif;color:var(--oscuro);background:#fff}
+h1,h2,h3{font-family:'Barlow Condensed','Open Sans',sans-serif;text-transform:uppercase;letter-spacing:.02em}
+header{position:fixed;inset:0 0 auto;height:64px;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:space-between;padding:8px 16px;z-index:50}
+header img{height:48px}.btn{display:inline-block;border:0;border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none;cursor:pointer;font-size:15px}
+.btn-azul{background:var(--azul);color:#fff}.btn-verde{background:var(--verde);color:#fff;width:100%;text-align:center}
+.portada{padding:104px 20px 36px;max-width:1100px;margin:auto}
+.etiqueta{color:var(--azul);font-weight:800;letter-spacing:.18em;font-size:12px}
+.portada h1{font-size:clamp(44px,11vw,84px);line-height:.95;margin:10px 0}.portada h1 span{color:var(--azul);display:block}
+.portada p{color:var(--gris);font-size:17px;max-width:560px}.puntos{list-style:none;padding:18px 0;display:grid;gap:8px;font-weight:600}
+.puntos li:before{content:"✓ ";color:var(--azul);font-weight:800}
+.menu{position:sticky;top:64px;background:#fff;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:12px 16px;box-shadow:0 4px 12px rgba(0,0,0,.05);scrollbar-width:none}
+.menu a{white-space:nowrap;text-decoration:none;color:var(--oscuro);border:1.5px solid #e5e7eb;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px}
+.menu a:active,.menu a.activo{background:var(--azul);color:#fff;border-color:var(--azul)}
+main{max-width:1100px;margin:auto;padding:10px 16px 40px}section{scroll-margin-top:140px;padding:26px 0 6px}
+section h2{font-size:34px;border-left:6px solid var(--azul);padding-left:12px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
+.tarjeta{position:relative;background:#fff;border-radius:20px;box-shadow:0 6px 22px rgba(0,0,0,.09);overflow:hidden;cursor:pointer;border:1px solid #f0f0f0;text-align:left;padding:0;font:inherit}
+.tarjeta img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;display:block}
+.sin-foto{aspect-ratio:1;display:flex;align-items:center;justify-content:center;color:var(--gris);background:#f7f9fb;font-weight:700;text-align:center;padding:16px}
+.tarjeta h3{font-size:19px;padding:12px 14px 16px;line-height:1.05}
+.badge3d{position:absolute;top:10px;right:10px;background:var(--azul);color:#fff;font-weight:800;border-radius:999px;padding:4px 10px;font-size:12px;z-index:2}
+.servicios{background:#f7f9fb;padding:36px 20px}.servicios div{max-width:1100px;margin:auto;display:grid;gap:14px}
+@media(min-width:700px){.servicios div{grid-template-columns:repeat(3,1fr)}}
+.servicio{background:#fff;border-radius:20px;padding:22px;box-shadow:0 6px 20px rgba(0,0,0,.06);font-weight:700}.servicio span{font-size:28px;display:block;margin-bottom:8px}
+footer{text-align:center;padding:40px 20px 54px}footer img{height:84px}footer h2{font-size:34px;margin:12px 0 18px}footer a.ig{display:block;margin-top:18px;color:var(--azul);font-weight:700;text-decoration:none}
+.modal{position:fixed;inset:0;background:#fff;z-index:100;overflow-y:auto;display:none}.modal.abierto{display:block}
+.modal .cerrar{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--oscuro);color:#fff;font-size:20px;z-index:3;cursor:pointer}
+.modal .contenido{max-width:720px;margin:auto;padding:20px 20px 40px}
+.modal img.grande{width:100%;max-height:52vh;object-fit:contain;background:#fff}
+#visor{width:100%;height:52vh;background:#f7f9fb;border-radius:20px;display:none;touch-action:none}
+.modal h2{font-size:40px;margin:16px 0 8px}.modal h4{margin:18px 0 8px;text-transform:uppercase;color:var(--azul);letter-spacing:.06em}
+.modal li{margin:6px 0 6px 18px}.acciones{display:grid;gap:12px;margin-top:24px}
+@media(min-width:700px){.modal{background:rgba(17,19,24,.55)}.modal .contenido{background:#fff;border-radius:24px;margin:36px auto}}
