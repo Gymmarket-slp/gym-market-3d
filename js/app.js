@@ -20,10 +20,19 @@ SECCIONES.forEach(sec=>{
 });
 const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(scrollY<main.offsetTop-innerHeight*0.45){menu.querySelectorAll("a").forEach(a=>a.classList.remove("activo"));return;}if(e.isIntersecting&&!document.getElementById("buscador").value.trim()){
  menu.querySelectorAll("a").forEach(a=>a.classList.toggle("activo",a.dataset.sec===e.target.id));
- const act=menu.querySelector("a.activo");if(act)act.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});
+ const act=menu.querySelector("a.activo");const st=document.getElementById("secciones-texto");if(st)st.textContent=act?act.textContent:"Secciones";
 }})},{rootMargin:"-35% 0px -55% 0px"});
 document.querySelectorAll("main section").forEach(s=>obs.observe(s));
-addEventListener("scroll",()=>{if(scrollY<main.offsetTop-innerHeight*0.45)menu.querySelectorAll("a").forEach(a=>a.classList.remove("activo"));},{passive:true});
+addEventListener("scroll",()=>{if(scrollY<main.offsetTop-innerHeight*0.45){menu.querySelectorAll("a").forEach(a=>a.classList.remove("activo"));const st=document.getElementById("secciones-texto");if(st)st.textContent="Secciones";}},{passive:true});
+// Secciones desplegable limpio
+(function(){
+ const btn=document.getElementById("btn-secciones");if(!btn)return;
+ const cerrar=()=>{menu.classList.remove("abierto");menu.setAttribute("aria-hidden","true");btn.classList.remove("abierto");btn.setAttribute("aria-expanded","false");};
+ btn.addEventListener("click",e=>{e.stopPropagation();const abrir=!menu.classList.contains("abierto");menu.classList.toggle("abierto",abrir);menu.setAttribute("aria-hidden",String(!abrir));btn.classList.toggle("abierto",abrir);btn.setAttribute("aria-expanded",String(abrir));});
+ menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",cerrar));
+ document.addEventListener("click",e=>{if(menu.classList.contains("abierto")&&!menu.contains(e.target))cerrar();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar();});
+})();
 const modal=document.getElementById("modal");let actual=null;
 function abrir(m,push){
  if(window.resetZoom)resetZoom();
@@ -104,7 +113,7 @@ document.getElementById("buscador").addEventListener("input",e=>{
   const hay=[...s.querySelectorAll(".tarjeta")].some(t=>t.style.display!=="none");
   if(hay)visibles++;s.style.display=hay?"":"none";});
  document.getElementById("sin-resultados").hidden=visibles>0;
- if(q)menu.querySelectorAll("a").forEach(x=>x.classList.remove("activo"));
+ if(q){menu.querySelectorAll("a").forEach(x=>x.classList.remove("activo"));const st=document.getElementById("secciones-texto");if(st)st.textContent="Secciones";}
 });
 // 3D listo: solo si modelo3d
 document.getElementById("m-3d").onclick=async()=>{
