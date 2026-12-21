@@ -195,3 +195,37 @@ footer img.logo{height:44px;width:auto}
 .panel-menu a.panel-wa:hover,.panel-menu a.panel-wa:active{background:#EAFBF1;color:#128C4B}
 #inicio{scroll-margin-top:72px}
 #como,#preguntas{scroll-margin-top:84px}
+
+/* Vistas separadas del menú */
+.vista-encabezado,.vista-pagina{max-width:1100px;margin:auto;padding:112px 20px 28px}
+.vista-solo-catalogo{display:none}
+body[data-vista="catalogo"] .vista-solo-catalogo{display:block}
+.vista-etiqueta{color:var(--azul);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:12px;margin-bottom:10px}
+.vista-encabezado h1,.vista-pagina h1{font-size:clamp(44px,8vw,72px);line-height:.95;margin-bottom:14px}
+.vista-encabezado p:not(.vista-etiqueta),.vista-intro{color:var(--gris);font-size:17px;line-height:1.55;max-width:720px}
+body[data-vista="catalogo"] .portada,body[data-vista="catalogo"] .como,body[data-vista="catalogo"] .faq,
+body[data-vista="como"] .portada,body[data-vista="como"] .barra-catalogo,body[data-vista="como"] main,body[data-vista="como"] .sin-resultados,body[data-vista="como"] .como,body[data-vista="como"] .faq,
+body[data-vista="preguntas"] .portada,body[data-vista="preguntas"] .barra-catalogo,body[data-vista="preguntas"] main,body[data-vista="preguntas"] .sin-resultados,body[data-vista="preguntas"] .como,body[data-vista="preguntas"] .faq,
+body[data-vista="contacto"] .portada,body[data-vista="contacto"] .barra-catalogo,body[data-vista="contacto"] main,body[data-vista="contacto"] .sin-resultados,body[data-vista="contacto"] .como,body[data-vista="contacto"] .faq{display:none!important}
+.vista-pagina[hidden]{display:none!important}
+.vista-pagina{padding-bottom:80px;min-height:70vh}
+.vista-pasos{display:grid;gap:16px;margin:36px 0}
+@media(min-width:760px){.vista-pasos{grid-template-columns:1fr 1fr}}
+.vista-pasos article,.vista-contacto-grid article{border:1px solid #ECEEF1;border-radius:18px;padding:24px;background:#fff}
+.vista-pasos span{font-family:'Barlow Condensed','Open Sans',system-ui,sans-serif;color:var(--azul);font-size:34px;font-weight:800;line-height:1}
+.vista-pasos h2,.vista-contacto-grid h2,.vista-bloque h2{font-size:27px;margin:8px 0 10px}
+.vista-pasos p,.vista-contacto-grid p,.vista-bloque p{color:var(--gris);line-height:1.6}
+.vista-bloque{background:#F6F7F9;border-radius:18px;padding:26px;margin-top:28px}
+.vista-bloque .btn{width:auto;margin-top:18px}
+.vista-faq{margin-top:28px}
+.vista-faq details{border-bottom:1px solid #ECEEF1;padding:20px 0}
+.vista-faq summary{list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:700;cursor:pointer;font-size:17px}
+.vista-faq summary::-webkit-details-marker{display:none}
+.vista-faq summary:after{content:"+";font-size:26px;font-weight:400;color:var(--gris)}
+.vista-faq details[open] summary:after{transform:rotate(45deg)}
+.vista-faq p{color:var(--gris);line-height:1.6;margin-top:10px;max-width:760px}
+.vista-contacto-grid{display:grid;gap:16px;margin-top:36px}
+@media(min-width:860px){.vista-contacto-grid{grid-template-columns:repeat(3,1fr)}}
+.vista-contacto-grid .btn{width:auto;margin-top:18px}
+body[data-vista="catalogo"] .barra-catalogo{top:64px}
+@media(min-width:860px){body[data-vista="catalogo"] .barra-catalogo{top:72px}}

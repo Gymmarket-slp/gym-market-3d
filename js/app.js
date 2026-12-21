@@ -46,13 +46,11 @@ function abrir(m,push){
  if(push)history.pushState({modal:true},"","#"+m.id);
 }
 function cerrar(){modal.classList.remove("abierto");document.body.style.overflow="";if(window.resetZoom)resetZoom();}
-function cerrarModal(){if(history.state&&history.state.modal)history.back();else{cerrar();history.replaceState(null,"","#catalogo");}}
+function cerrarModal(){if(history.state&&history.state.modal)history.back();else{cerrar();history.replaceState(null,"","#/catalogo");}}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("abierto"))cerrarModal();});
 modal.addEventListener("click",e=>{if(e.target===modal)cerrarModal();});
 document.getElementById("m-cerrar").onclick=cerrarModal;
-window.addEventListener("popstate",()=>{const m=MAQUINAS.find(x=>"#"+x.id===location.hash);if(m)abrir(m,false);else cerrar();});
-const inicial=MAQUINAS.find(x=>"#"+x.id===location.hash);
-if(inicial)abrir(inicial,false);
+
 // Zoom foto modal: pellizcar/doble toque, rueda/clic, arrastrar
 (function(){
  const media=document.getElementById("m-media"),img=document.getElementById("m-foto");
@@ -140,3 +138,29 @@ btnMenu.addEventListener("click",e=>{e.stopPropagation();const abrir=panelMenu.h
 panelMenu.querySelectorAll("a").forEach(a=>a.addEventListener("click",cerrarMenu));
 document.addEventListener("click",e=>{if(!panelMenu.hidden&&!panelMenu.contains(e.target))cerrarMenu();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panelMenu.hidden)cerrarMenu();});
+
+// Vistas separadas: el menú abre otra vista, sin deslizar por la principal
+(function(){
+ const rutas={"#/inicio":"inicio","#/catalogo":"catalogo","#/como-trabajamos":"como","#/preguntas":"preguntas","#/contacto":"contacto","#inicio":"inicio","#catalogo":"catalogo","#como":"como","#preguntas":"preguntas","":"inicio","#":"inicio"};
+ const vistas={como:document.querySelector(".vista-como"),preguntas:document.querySelector(".vista-preguntas"),contacto:document.querySelector(".vista-contacto")};
+ function mostrar(vista,desplazar){
+  document.body.dataset.vista=vista;
+  Object.entries(vistas).forEach(([k,el])=>{if(el)el.hidden=k!==vista;});
+  const titulos={inicio:"Gym Market | Catálogo de equipo para gimnasio",catalogo:"Catálogo | Gym Market",como:"Cómo trabajamos | Gym Market",preguntas:"Preguntas frecuentes | Gym Market",contacto:"Contacto | Gym Market"};
+  document.title=titulos[vista]||titulos.inicio;
+  if(desplazar)window.scrollTo({top:0,behavior:"instant"});
+ }
+ function ruta(){
+  const h=location.hash;
+  const m=MAQUINAS.find(x=>"#"+x.id===h);
+  if(m){mostrar("catalogo",false);abrir(m,false);return;}
+  cerrar();
+  if(Object.prototype.hasOwnProperty.call(rutas,h)){mostrar(rutas[h],true);return;}
+  const sec=document.getElementById(h.slice(1));
+  if(sec&&sec.closest("main")){mostrar("catalogo",false);requestAnimationFrame(()=>sec.scrollIntoView({behavior:"instant"}));return;}
+  mostrar("inicio",true);
+ }
+ window.addEventListener("hashchange",ruta);
+ window.addEventListener("popstate",ruta);
+ ruta();
+})();
