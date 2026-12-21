@@ -277,3 +277,12 @@ footer .logo-inicio{margin:auto}
 .fm-lista span{white-space:nowrap}
 @media(min-width:860px){.franja-marcas{flex-direction:row;justify-content:center;gap:22px;padding:22px 20px}.fm-lista{font-size:20px}}
 body[data-vista]:not([data-vista="inicio"]) .franja-marcas{display:none!important}
+
+/* v22: portada de computadora con foto completa */
+@media(min-width:860px){
+.portada{display:block;position:relative;height:min(76vh,660px);min-height:540px;max-height:none;padding-top:72px;background:#111318}
+.portada-foto{position:absolute;inset:72px 0 0 0;width:100%;height:calc(100% - 72px);object-fit:cover;object-position:center 62%;grid-column:auto;grid-row:auto;filter:none;z-index:0;-webkit-mask-image:none;mask-image:none}
+.portada:after{display:block;content:"";position:absolute;inset:72px 0 0 0;z-index:1;background:linear-gradient(90deg,rgba(10,12,16,.94) 0%,rgba(10,12,16,.82) 30%,rgba(10,12,16,.35) 58%,rgba(10,12,16,0) 80%)}
+.portada-texto{position:absolute;z-index:2;top:72px;bottom:0;left:0;right:0;display:flex;flex-direction:column;justify-content:center;max-width:1100px;margin:0 auto;padding:0 20px}
+.portada-texto>*{max-width:560px}
+}
