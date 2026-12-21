@@ -143,14 +143,17 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panelMenu.hidden)c
 (function(){
  const rutas={"#/inicio":"inicio","#/catalogo":"catalogo","#/como-trabajamos":"como","#/preguntas":"preguntas","#/contacto":"contacto","#inicio":"inicio","#catalogo":"catalogo","#como":"como","#preguntas":"preguntas","":"inicio","#":"inicio"};
  const vistas={como:document.querySelector(".vista-como"),preguntas:document.querySelector(".vista-preguntas"),contacto:document.querySelector(".vista-contacto")};
+ let vistaActual=null;
  function mostrar(vista,desplazar){
+  const cambio=vista!==vistaActual;vistaActual=vista;
   document.body.dataset.vista=vista;
   Object.entries(vistas).forEach(([k,el])=>{if(el)el.hidden=k!==vista;});
-  const titulos={inicio:"Gym Market | Catálogo de equipo para gimnasio",catalogo:"Catálogo | Gym Market",como:"Cómo trabajamos | Gym Market",preguntas:"FAQ's | Gym Market",contacto:"Contacto | Gym Market"};
+  const titulos={inicio:"Gym Market | Catálogo de equipo para gimnasio",catalogo:"Catálogo | Gym Market",como:"Cómo trabajamos | Gym Market",preguntas:"Preguntas frecuentes | Gym Market",contacto:"Contacto | Gym Market"};
   document.title=titulos[vista]||titulos.inicio;
-  if(desplazar)window.scrollTo({top:0,behavior:"instant"});
+  if(desplazar&&cambio)window.scrollTo({top:0,behavior:"instant"});
  }
  function ruta(){
+  cerrarMenu();
   const h=location.hash;
   const m=MAQUINAS.find(x=>"#"+x.id===h);
   if(m){mostrar("catalogo",false);abrir(m,false);return;}
