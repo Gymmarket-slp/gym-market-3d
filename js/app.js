@@ -132,3 +132,11 @@ document.getElementById("m-3d").onclick=async()=>{
 };
 
 const waF=document.querySelector(".wa-flotante");const waScroll=()=>waF.classList.toggle("visible",scrollY>window.innerHeight*0.55);addEventListener("scroll",waScroll,{passive:true});waScroll();
+
+// Menú hamburguesa
+const btnMenu=document.getElementById("btn-menu"),panelMenu=document.getElementById("panel-menu");
+function cerrarMenu(){panelMenu.hidden=true;btnMenu.classList.remove("abierto");btnMenu.setAttribute("aria-expanded","false");btnMenu.setAttribute("aria-label","Abrir menú");}
+btnMenu.addEventListener("click",e=>{e.stopPropagation();const abrir=panelMenu.hidden;panelMenu.hidden=!abrir;btnMenu.classList.toggle("abierto",abrir);btnMenu.setAttribute("aria-expanded",String(abrir));btnMenu.setAttribute("aria-label",abrir?"Cerrar menú":"Abrir menú");});
+panelMenu.querySelectorAll("a").forEach(a=>a.addEventListener("click",cerrarMenu));
+document.addEventListener("click",e=>{if(!panelMenu.hidden&&!panelMenu.contains(e.target))cerrarMenu();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panelMenu.hidden)cerrarMenu();});

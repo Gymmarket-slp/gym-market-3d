@@ -179,3 +179,19 @@ footer img.logo{height:44px;width:auto}
 }
 
 .tarjeta img,.modal img.grande{height:auto}
+
+/* Menú hamburguesa Gym Market */
+.btn-menu{width:44px;height:44px;border:1.5px solid #ECEEF1;border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:0;flex:none}
+.btn-menu span{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--oscuro);transition:.2s}
+.btn-menu.abierto span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.btn-menu.abierto span:nth-child(2){opacity:0}
+.btn-menu.abierto span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.panel-menu{position:absolute;top:calc(100% + 10px);right:max(16px,calc((100% - 1100px)/2 + 16px));width:min(320px,calc(100vw - 32px));background:#fff;border:1px solid #ECEEF1;border-top:4px solid var(--azul);border-radius:16px;box-shadow:0 18px 44px rgba(17,19,24,.18);padding:10px;z-index:60}
+.panel-menu[hidden]{display:none}
+.panel-menu a{display:block;padding:15px 16px;color:var(--oscuro);text-decoration:none;font-weight:600;font-size:16px;border-bottom:1px solid #ECEEF1;border-radius:10px}
+.panel-menu a:last-child{border-bottom:0}
+.panel-menu a:hover,.panel-menu a:active{background:#F6F7F9;color:var(--azul)}
+.panel-menu a.panel-wa{color:#128C4B;font-weight:700}
+.panel-menu a.panel-wa:hover,.panel-menu a.panel-wa:active{background:#EAFBF1;color:#128C4B}
+#inicio{scroll-margin-top:72px}
+#como,#preguntas{scroll-margin-top:84px}
