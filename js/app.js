@@ -146,7 +146,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panelMenu.hidden)c
  function mostrar(vista,desplazar){
   document.body.dataset.vista=vista;
   Object.entries(vistas).forEach(([k,el])=>{if(el)el.hidden=k!==vista;});
-  const titulos={inicio:"Gym Market | Catálogo de equipo para gimnasio",catalogo:"Catálogo | Gym Market",como:"Cómo trabajamos | Gym Market",preguntas:"Preguntas frecuentes | Gym Market",contacto:"Contacto | Gym Market"};
+  const titulos={inicio:"Gym Market | Catálogo de equipo para gimnasio",catalogo:"Catálogo | Gym Market",como:"Cómo trabajamos | Gym Market",preguntas:"FAQ's | Gym Market",contacto:"Contacto | Gym Market"};
   document.title=titulos[vista]||titulos.inicio;
   if(desplazar)window.scrollTo({top:0,behavior:"instant"});
  }
