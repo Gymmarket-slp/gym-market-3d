@@ -133,15 +133,16 @@ const waF=document.querySelector(".wa-flotante");const waScroll=()=>waF.classLis
 
 // Logo clic regresa a inicio (también sube si ya está en inicio)
 document.querySelectorAll(".logo-inicio").forEach(a=>a.addEventListener("click",()=>{cerrarMenuSeguro();if(location.hash==="#/inicio"||location.hash===""||location.hash==="#")window.scrollTo({top:0,behavior:"instant"});}));
-function cerrarMenuSeguro(){const pm=document.getElementById("panel-menu"),bm=document.getElementById("btn-menu");if(pm&&bm&&!pm.hidden){pm.hidden=true;bm.classList.remove("abierto");bm.setAttribute("aria-expanded","false");bm.setAttribute("aria-label","Abrir menú");}}
+function cerrarMenuSeguro(){const pm=document.getElementById("panel-menu"),bm=document.getElementById("btn-menu");if(pm&&bm&&pm.classList.contains("abierto")){pm.classList.remove("abierto");pm.setAttribute("aria-hidden","true");bm.classList.remove("abierto");bm.setAttribute("aria-expanded","false");bm.setAttribute("aria-label","Abrir menú");}}
 
 // Menú hamburguesa
 const btnMenu=document.getElementById("btn-menu"),panelMenu=document.getElementById("panel-menu");
-function cerrarMenu(){panelMenu.hidden=true;btnMenu.classList.remove("abierto");btnMenu.setAttribute("aria-expanded","false");btnMenu.setAttribute("aria-label","Abrir menú");}
-btnMenu.addEventListener("click",e=>{e.stopPropagation();const abrir=panelMenu.hidden;panelMenu.hidden=!abrir;btnMenu.classList.toggle("abierto",abrir);btnMenu.setAttribute("aria-expanded",String(abrir));btnMenu.setAttribute("aria-label",abrir?"Cerrar menú":"Abrir menú");});
+function cerrarMenu(){panelMenu.classList.remove("abierto");panelMenu.setAttribute("aria-hidden","true");btnMenu.classList.remove("abierto");btnMenu.setAttribute("aria-expanded","false");btnMenu.setAttribute("aria-label","Abrir menú");}
+btnMenu.addEventListener("click",e=>{e.stopPropagation();const abrir=!panelMenu.classList.contains("abierto");panelMenu.classList.toggle("abierto",abrir);panelMenu.setAttribute("aria-hidden",String(!abrir));btnMenu.classList.toggle("abierto",abrir);btnMenu.setAttribute("aria-expanded",String(abrir));btnMenu.setAttribute("aria-label",abrir?"Cerrar menú":"Abrir menú");});
 panelMenu.querySelectorAll("a").forEach(a=>a.addEventListener("click",cerrarMenu));
-document.addEventListener("click",e=>{if(!panelMenu.hidden&&!panelMenu.contains(e.target))cerrarMenu();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panelMenu.hidden)cerrarMenu();});
+document.addEventListener("click",e=>{if(panelMenu.classList.contains("abierto")&&!panelMenu.contains(e.target))cerrarMenu();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panelMenu.classList.contains("abierto"))cerrarMenu();});
+addEventListener("resize",()=>{if(innerWidth>=860)cerrarMenu();});
 
 // Vistas separadas: el menú abre otra vista, sin deslizar por la principal
 (function(){

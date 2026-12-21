@@ -247,3 +247,25 @@ body[data-vista="catalogo"] .barra-catalogo{top:64px}
 /* v18: logo clic regresa a inicio */
 .logo-inicio{display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
 footer .logo-inicio{margin:auto}
+
+/* v19: menú celular desplegable blanco bajo el header, estilo Gym Market */
+@media(max-width:859px){
+.btn-menu{border-color:transparent;background:transparent;border-radius:0}
+.panel-menu{top:100%;left:16px;right:16px;width:auto;padding:6px 0;border:1px solid #ECEEF1;border-top:3px solid var(--azul);border-radius:0 0 16px 16px;box-shadow:0 24px 44px rgba(17,19,24,.16);opacity:0;visibility:hidden;transform:translateY(-10px);transform-origin:top center;pointer-events:none;transition:opacity .28s ease,transform .28s ease,visibility 0s linear .28s}
+.panel-menu.abierto{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto;transition:opacity .28s ease,transform .28s ease,visibility 0s}
+.panel-menu a{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-radius:0;font-weight:600}
+.panel-menu a:after{content:"›";color:#B6BCC6;font-size:22px;line-height:1;font-weight:400}
+.panel-menu a.actual:after{color:var(--azul)}
+.panel-menu a.panel-wa{color:var(--oscuro);font-weight:700}
+.panel-menu a:hover,.panel-menu a:active{background:#F2F8FD;color:var(--azul)}
+.panel-menu.abierto a{animation:panelMenuItem .34s ease both}
+.panel-menu.abierto a:nth-child(2){animation-delay:.04s}
+.panel-menu.abierto a:nth-child(3){animation-delay:.08s}
+.panel-menu.abierto a:nth-child(4){animation-delay:.12s}
+.panel-menu.abierto a:nth-child(5){animation-delay:.16s}
+@keyframes panelMenuItem{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(max-width:859px) and (prefers-reduced-motion:reduce){
+.panel-menu,.panel-menu.abierto{transition:none}
+.panel-menu.abierto a{animation:none}
+}
