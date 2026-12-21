@@ -131,6 +131,10 @@ document.getElementById("m-3d").onclick=async()=>{
 
 const waF=document.querySelector(".wa-flotante");const waScroll=()=>waF.classList.toggle("visible",scrollY>window.innerHeight*0.55);addEventListener("scroll",waScroll,{passive:true});waScroll();
 
+// Logo clic regresa a inicio (también sube si ya está en inicio)
+document.querySelectorAll(".logo-inicio").forEach(a=>a.addEventListener("click",()=>{cerrarMenuSeguro();if(location.hash==="#/inicio"||location.hash===""||location.hash==="#")window.scrollTo({top:0,behavior:"instant"});}));
+function cerrarMenuSeguro(){const pm=document.getElementById("panel-menu"),bm=document.getElementById("btn-menu");if(pm&&bm&&!pm.hidden){pm.hidden=true;bm.classList.remove("abierto");bm.setAttribute("aria-expanded","false");bm.setAttribute("aria-label","Abrir menú");}}
+
 // Menú hamburguesa
 const btnMenu=document.getElementById("btn-menu"),panelMenu=document.getElementById("panel-menu");
 function cerrarMenu(){panelMenu.hidden=true;btnMenu.classList.remove("abierto");btnMenu.setAttribute("aria-expanded","false");btnMenu.setAttribute("aria-label","Abrir menú");}

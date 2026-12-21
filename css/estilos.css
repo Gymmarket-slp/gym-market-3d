@@ -243,3 +243,7 @@ body[data-vista="catalogo"] .barra-catalogo{top:64px}
 /* v17: sección actual en menús */
 .header-nav a.actual,.panel-menu a.actual{color:var(--azul)}
 @media(min-width:860px){.header-nav a.actual{border-bottom:2px solid var(--azul);padding-bottom:4px}}
+
+/* v18: logo clic regresa a inicio */
+.logo-inicio{display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+footer .logo-inicio{margin:auto}
