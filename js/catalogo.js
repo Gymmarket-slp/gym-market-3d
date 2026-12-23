@@ -109,7 +109,7 @@ const MAQUINAS=[
   "marca": "Hoist",
   "seccion": "Espalda",
   "tipo": "maquina",
-  "foto": "fotos/mid-row.webp",
+  "foto": "fotos/mid-row-azul.webp",
   "modelo3d": "",
   "ejercicio": "Remo sentado",
   "musculos": "Espalda media, dorsales y bíceps",
@@ -494,6 +494,23 @@ const MAQUINAS=[
   ]
  },
  {
+  "id": "smith-machine",
+  "buscar": "smith machine, smith, maquina smith",
+  "nombre": "Smith Machine",
+  "marca": "",
+  "seccion": "Pierna y glúteo",
+  "tipo": "maquina",
+  "foto": "fotos/smith-machine.webp",
+  "modelo3d": "",
+  "ejercicio": "Sentadilla y press guiados",
+  "musculos": "Pierna, glúteo, pecho y hombro",
+  "caracteristicas": [
+   "Movimiento guiado y seguro",
+   "Trabaja con discos",
+   "Para entrenar con control"
+  ]
+ },
+ {
   "id": "hiperextension-ghd",
   "buscar": "hiperextension ghd",
   "nombre": "GHD",
@@ -596,6 +613,23 @@ const MAQUINAS=[
   ]
  },
  {
+  "id": "hiperextension-banca",
+  "buscar": "hyperextension bench, hiperextension, banco de hiperextension",
+  "nombre": "Hyperextension Bench",
+  "marca": "",
+  "seccion": "Abdomen y espalda baja",
+  "tipo": "maquina",
+  "foto": "fotos/hiperextension-banca.webp",
+  "modelo3d": "",
+  "ejercicio": "Hiperextensión de espalda baja y glúteo",
+  "musculos": "Espalda baja, glúteo y femorales",
+  "caracteristicas": [
+   "Fortalece la espalda baja",
+   "Trabaja glúteo y femorales",
+   "Movimiento controlado"
+  ]
+ },
+ {
   "id": "caminadora",
   "buscar": "treadmill, banda, caminadora",
   "nombre": "Treadmill",
@@ -619,7 +653,7 @@ const MAQUINAS=[
   "marca": "",
   "seccion": "Cardio",
   "tipo": "maquina",
-  "foto": "fotos/eliptica.webp",
+  "foto": "fotos/eliptica-precor.webp",
   "modelo3d": "",
   "ejercicio": "Cardio en elíptica",
   "musculos": "Todo el cuerpo",
@@ -647,13 +681,47 @@ const MAQUINAS=[
   ]
  },
  {
+  "id": "eliptica-2",
+  "buscar": "elliptical, eliptica",
+  "nombre": "Elliptical",
+  "marca": "",
+  "seccion": "Cardio",
+  "tipo": "maquina",
+  "foto": "fotos/eliptica-2.webp",
+  "modelo3d": "",
+  "ejercicio": "Cardio en elíptica",
+  "musculos": "Todo el cuerpo",
+  "caracteristicas": [
+   "Bajo impacto en rodillas y articulaciones",
+   "Trabaja brazos y piernas al mismo tiempo",
+   "Uso para todos los niveles"
+  ]
+ },
+ {
+  "id": "eliptica-amt",
+  "buscar": "amt elliptical, eliptica amt, eliptica",
+  "nombre": "AMT Elliptical",
+  "marca": "Precor",
+  "seccion": "Cardio",
+  "tipo": "maquina",
+  "foto": "fotos/eliptica-amt.webp",
+  "modelo3d": "",
+  "ejercicio": "Cardio en elíptica",
+  "musculos": "Todo el cuerpo",
+  "caracteristicas": [
+   "Movimiento natural y fluido",
+   "Bajo impacto en articulaciones",
+   "Trabaja brazos y piernas al mismo tiempo"
+  ]
+ },
+ {
   "id": "juego-de-mancuernas-con-rack",
   "buscar": "dumbbells, pesas, juego de mancuernas con rack",
   "nombre": "Dumbbell Set with Rack",
   "marca": "",
   "seccion": "Peso libre",
   "tipo": "accesorio",
-  "foto": "fotos/mancuernas-rosas-rack.webp",
+  "foto": "fotos/mancuernas-negras-rack.webp",
   "modelo3d": "",
   "uso": "Entrenar cualquier músculo con peso libre",
   "seUsaCon": "Bancas o de pie",
@@ -670,7 +738,7 @@ const MAQUINAS=[
   "marca": "",
   "seccion": "Peso libre",
   "tipo": "accesorio",
-  "foto": "fotos/discos.webp",
+  "foto": "fotos/disco-35.webp",
   "modelo3d": "",
   "uso": "Dar peso a barras y máquinas de carga con discos",
   "seUsaCon": "Barras olímpicas, racks y máquinas de discos",
@@ -678,6 +746,91 @@ const MAQUINAS=[
    "Recubiertos de hule",
    "Agarraderas para tomarlos fácil",
    "Para entrenamiento de fuerza"
+  ]
+ },
+ {
+  "id": "mancuerna-umax",
+  "buscar": "umax dumbbell, mancuerna umax, mancuerna",
+  "nombre": "UMAX Dumbbell",
+  "marca": "UMAX",
+  "seccion": "Peso libre",
+  "tipo": "accesorio",
+  "foto": "fotos/mancuerna-umax.webp",
+  "modelo3d": "",
+  "uso": "Entrenar cualquier músculo con peso libre",
+  "seUsaCon": "Bancas o de pie",
+  "caracteristicas": [
+   "Peso libre para entrenar a tu ritmo",
+   "Básico en cualquier gimnasio",
+   "Para fuerza y músculo"
+  ]
+ },
+ {
+  "id": "mancuerna",
+  "buscar": "dumbbell, mancuerna",
+  "nombre": "Dumbbell",
+  "marca": "",
+  "seccion": "Peso libre",
+  "tipo": "accesorio",
+  "foto": "fotos/mancuerna.webp",
+  "modelo3d": "",
+  "uso": "Entrenar cualquier músculo con peso libre",
+  "seUsaCon": "Bancas o de pie",
+  "caracteristicas": [
+   "Peso libre para entrenar a tu ritmo",
+   "Básico en cualquier gimnasio",
+   "Para fuerza y músculo"
+  ]
+ },
+ {
+  "id": "barra-z",
+  "buscar": "ez curl bar, barra z, barra curl",
+  "nombre": "EZ Curl Bar",
+  "marca": "",
+  "seccion": "Peso libre",
+  "tipo": "accesorio",
+  "foto": "fotos/barra-z.webp",
+  "modelo3d": "",
+  "uso": "Curl de bíceps y tríceps con peso libre",
+  "seUsaCon": "Discos y banca",
+  "caracteristicas": [
+   "Agarre cómodo para muñecas",
+   "Ideal para brazo",
+   "Peso libre clásico"
+  ]
+ },
+ {
+  "id": "barra-fija",
+  "buscar": "fixed barbell, barra fija, barra con peso fijo",
+  "nombre": "Fixed Barbell",
+  "marca": "",
+  "seccion": "Peso libre",
+  "tipo": "accesorio",
+  "foto": "fotos/barra-fija.webp",
+  "modelo3d": "",
+  "uso": "Entrenar con barra de peso fijo",
+  "seUsaCon": "Rack de barras fijas",
+  "caracteristicas": [
+   "Lista para usar",
+   "Peso fijo en la barra",
+   "Para fuerza y músculo"
+  ]
+ },
+ {
+  "id": "barra-olimpica",
+  "buscar": "olympic bar, barra olimpica, barra",
+  "nombre": "Olympic Bar",
+  "marca": "",
+  "seccion": "Peso libre",
+  "tipo": "accesorio",
+  "foto": "fotos/barra-olimpica.webp",
+  "modelo3d": "",
+  "uso": "Sentadilla, press y peso muerto con discos",
+  "seUsaCon": "Discos olímpicos y racks",
+  "caracteristicas": [
+   "Barra para peso libre",
+   "Se carga con discos",
+   "Básico en cualquier gimnasio"
   ]
  },
  {
@@ -797,6 +950,23 @@ const MAQUINAS=[
    "Mantiene el área ordenada y segura",
    "Los discos quedan a la mano",
    "Ocupa poco espacio"
+  ]
+ },
+ {
+  "id": "banca-declinada",
+  "buscar": "decline bench, banca declinada, banca",
+  "nombre": "Decline Bench",
+  "marca": "",
+  "seccion": "Bancas y racks",
+  "tipo": "accesorio",
+  "foto": "fotos/banca-declinada.webp",
+  "modelo3d": "",
+  "uso": "Press declinado y abdominales",
+  "seUsaCon": "Barra olímpica y discos",
+  "caracteristicas": [
+   "Posición declinada",
+   "Para pecho bajo y abdomen",
+   "Equipo de peso libre"
   ]
  }
 ];
