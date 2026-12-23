@@ -184,7 +184,7 @@ addEventListener("resize",()=>{if(innerWidth>=860)cerrarMenu();});
  ruta();
 })();
 
-// v24: carrusel de promociones y destacados
+// v25: carrusel de anuncios
 (function(){
  const pista=document.getElementById("promos-pista"),puntos=document.querySelectorAll("#promos-puntos span");
  if(pista){
@@ -195,14 +195,5 @@ addEventListener("resize",()=>{if(innerWidth>=860)cerrarMenu();});
   pista.addEventListener("mouseleave",()=>{pausa=false;});
   const quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(!quieto)t=setInterval(()=>{if(!pausa&&document.body.dataset.vista!=="catalogo"&&!document.hidden&&!(modal&&modal.classList.contains("abierto")))ir(i+1);},5000);
- }
- const fila=document.getElementById("destacados-fila");
- if(fila){
-  ["press-inclinado","prensa-de-pierna","caminadora","hip-glute","jalon-al-pecho","banca-ajustable"].forEach(id=>{
-   const m=MAQUINAS.find(x=>x.id===id);if(!m||!m.foto)return;
-   const b=document.createElement("button");b.className="destacado";
-   b.innerHTML=`<div class="df"><img alt="${m.nombre}${m.marca?" "+m.marca:""}" loading="lazy"></div><b>${m.nombre}</b><small>${m.marca||m.seccion}</small>`;
-   cargarFoto(b.querySelector("img"),m.foto);b.onclick=()=>abrir(m,true);fila.appendChild(b);
-  });
  }
 })();
