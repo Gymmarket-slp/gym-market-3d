@@ -100,6 +100,40 @@ const MAQUINAS=[
   ]
  },
  {
+  "id": "mid-row",
+  "buscar": "mid row, remo",
+  "nombre": "Mid row",
+  "marca": "Hoist",
+  "seccion": "Espalda",
+  "tipo": "maquina",
+  "foto": "fotos/mid-row.webp",
+  "modelo3d": "",
+  "ejercicio": "Remo sentado",
+  "musculos": "Espalda media, dorsales y bíceps",
+  "caracteristicas": [
+   "Movimiento guiado",
+   "Apoyo para el pecho",
+   "Trabaja la espalda de forma controlada"
+  ]
+ },
+ {
+  "id": "pulldown",
+  "buscar": "pulldown, lat pulldown",
+  "nombre": "Pulldown",
+  "marca": "Precor",
+  "seccion": "Espalda",
+  "tipo": "maquina",
+  "foto": "fotos/pulldown.webp",
+  "modelo3d": "",
+  "ejercicio": "Jalón al pecho sentado",
+  "musculos": "Dorsales, espalda media y bíceps",
+  "caracteristicas": [
+   "Soporte para piernas que da estabilidad",
+   "Movimiento guiado",
+   "Base para entrenar espalda"
+  ]
+ },
+ {
   "id": "press-de-hombro-hoist",
   "buscar": "shoulder press",
   "nombre": "Press de hombro",
@@ -135,11 +169,11 @@ const MAQUINAS=[
  {
   "id": "curl-de-biceps",
   "buscar": "biceps curl",
-  "nombre": "Curl de bíceps",
+  "nombre": "Curl de bíceps asistido",
   "marca": "",
   "seccion": "Brazo",
   "tipo": "maquina",
-  "foto": "fotos/curl-biceps-asistido.webp",
+  "foto": "fotos/curl-biceps-asistido-nueva.webp",
   "modelo3d": "",
   "ejercicio": "Curl de bíceps sentado",
   "musculos": "Bíceps",
@@ -317,18 +351,138 @@ const MAQUINAS=[
  },
  {
   "id": "leg-curl",
-  "nombre": "Leg Curl",
-  "marca": "",
+  "nombre": "Leg curl acostado o tumbado",
+  "marca": "Life Fitness",
   "seccion": "Pierna y glúteo",
   "tipo": "maquina",
-  "foto": "",
+  "foto": "fotos/leg-curl-acostado.webp",
   "modelo3d": "",
-  "ejercicio": "Curl femoral",
+  "ejercicio": "Curl femoral acostado",
   "musculos": "Isquiotibiales",
   "caracteristicas": [
    "Aísla la parte trasera de la pierna",
    "Movimiento controlado",
    "Complemento de la extensión de pierna"
+  ],
+  "buscar": "leg curl acostado, femoral acostado, tumbado"
+ },
+ {
+  "id": "leg-curl-femoral-hincado",
+  "buscar": "leg curl hincado, femoral hincado, kneeling leg curl",
+  "nombre": "Leg curl o femoral incado",
+  "marca": "Atlantis",
+  "seccion": "Pierna y glúteo",
+  "tipo": "maquina",
+  "foto": "fotos/leg-curl-femoral-hincado.webp",
+  "modelo3d": "",
+  "ejercicio": "Curl femoral hincado",
+  "musculos": "Isquiotibiales y glúteos",
+  "caracteristicas": [
+   "Trabaja cada pierna por separado",
+   "Movimiento guiado",
+   "Aísla la parte trasera de la pierna"
+  ]
+ },
+ {
+  "id": "extension-cuadriceps-unilateral",
+  "buscar": "leg extension unilateral, extension cuadriceps",
+  "nombre": "Extensión de cuádriceps unilateral",
+  "marca": "",
+  "seccion": "Pierna y glúteo",
+  "tipo": "maquina",
+  "foto": "fotos/extension-cuadriceps-unilateral.webp",
+  "modelo3d": "",
+  "ejercicio": "Extensión de rodilla sentado, una pierna a la vez o las dos",
+  "musculos": "Cuádriceps",
+  "caracteristicas": [
+   "Cada pierna trabaja por separado",
+   "Aísla el cuádriceps",
+   "Movimiento guiado"
+  ]
+ },
+ {
+  "id": "ground-base-squat-lunge",
+  "buscar": "ground base, squat, lunge",
+  "nombre": "Ground base/ squat/lunge",
+  "marca": "",
+  "seccion": "Pierna y glúteo",
+  "tipo": "maquina",
+  "foto": "fotos/ground-base-squat-lunge.webp",
+  "modelo3d": "",
+  "ejercicio": "Sentadilla y desplantes con carga de discos",
+  "musculos": "Cuádriceps, glúteos e isquiotibiales",
+  "caracteristicas": [
+   "Carga con discos",
+   "Recorrido guiado",
+   "Para sentadilla y desplantes"
+  ]
+ },
+ {
+  "id": "abductor-aductor-dual",
+  "buscar": "abductor, aductor, hip abduction, hip adduction",
+  "nombre": "Abductor dual / Aductor dual",
+  "marca": "Eagle",
+  "seccion": "Pierna y glúteo",
+  "tipo": "maquina",
+  "foto": "fotos/abductor-aductor-dual.webp",
+  "modelo3d": "",
+  "ejercicio": "Abducción y aducción de cadera sentado",
+  "musculos": "Glúteos, abductores y aductores",
+  "caracteristicas": [
+   "Dos ejercicios en una máquina",
+   "Movimiento guiado",
+   "Trabaja la parte interna y externa de la pierna"
+  ]
+ },
+ {
+  "id": "patada-gluteo-pendular",
+  "buscar": "patada gluteo, glute",
+  "nombre": "Patada para glúteo pendular",
+  "marca": "Atlantis",
+  "seccion": "Pierna y glúteo",
+  "tipo": "maquina",
+  "foto": "fotos/patada-gluteo-pendular.webp",
+  "modelo3d": "",
+  "ejercicio": "Patada de glúteo",
+  "musculos": "Glúteos e isquiotibiales",
+  "caracteristicas": [
+   "Trabaja cada pierna por separado",
+   "Movimiento guiado",
+   "Apoyo para pecho y brazos"
+  ]
+ },
+ {
+  "id": "leg-curl-femoral-sentado",
+  "buscar": "seated leg curl, leg curl sentado, femoral sentado",
+  "nombre": "Leg curl/ femoral sentado",
+  "marca": "",
+  "seccion": "Pierna y glúteo",
+  "tipo": "maquina",
+  "foto": "fotos/leg-curl-femoral-sentado.webp",
+  "modelo3d": "",
+  "ejercicio": "Curl femoral sentado",
+  "musculos": "Isquiotibiales",
+  "caracteristicas": [
+   "Cada pierna trabaja por separado",
+   "Aísla la parte trasera de la pierna",
+   "Movimiento guiado"
+  ]
+ },
+ {
+  "id": "leg-press-45",
+  "buscar": "leg press 45, prensa 45",
+  "nombre": "Leg press 45°",
+  "marca": "Precor",
+  "seccion": "Pierna y glúteo",
+  "tipo": "maquina",
+  "foto": "fotos/leg-press-45-grados.webp",
+  "modelo3d": "",
+  "ejercicio": "Prensa de pierna a 45° con carga de discos",
+  "musculos": "Cuádriceps, glúteos e isquiotibiales",
+  "caracteristicas": [
+   "Carga con discos",
+   "Plataforma amplia para los pies",
+   "Trabaja pierna completa"
   ]
  },
  {
