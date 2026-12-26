@@ -417,3 +417,29 @@ body[data-vista="catalogo"] .barra-catalogo{top:84px}
 body[data-vista="catalogo"][data-linea=""] .lineas{margin-top:136px}
 .pie-linea{font-size:18px}
 }
+
+/* v41: páginas internas y ficha más grandes en computadora */
+@media(min-width:1100px){
+.vista-etiqueta{font-size:14px}
+.vista-pagina h1{font-size:clamp(72px,5.6vw,96px)}
+.vista-pagina .vista-intro{font-size:21px;max-width:860px;text-wrap:balance}
+.vista-pasos{gap:24px;margin:48px 0}
+.vista-pasos article,.vista-contacto-grid article{padding:38px 40px}
+.vista-pasos span{font-size:50px}
+.vista-pasos h2,.vista-contacto-grid h2,.vista-bloque h2{font-size:36px;line-height:1.1;margin:10px 0 14px}
+.vista-pasos p,.vista-contacto-grid p,.vista-bloque p{font-size:19px}
+.vista-bloque{padding:42px 44px}
+.vista-pagina .btn{font-size:18px;padding:16px 28px}
+.vista-faq{margin-top:40px}.vista-faq details{padding:28px 0}
+.vista-faq summary{font-size:22px}.vista-faq summary:after{font-size:32px}
+.vista-faq p{font-size:19px;max-width:900px}
+.vista-contacto-grid{gap:24px;margin-top:48px}
+.vista-contacto-grid article{display:flex;flex-direction:column;align-items:flex-start}
+.vista-contacto-grid .btn{margin-top:auto}.vista-contacto-grid p{margin-bottom:26px}
+.modal .contenido{max-width:min(1320px,90vw);gap:48px;padding:44px}
+.modal h2{font-size:46px;line-height:1.1;padding-right:48px}
+.marca-modal{font-size:20px}
+.modal h4{font-size:17px;margin:26px 0 8px}
+.modal .modal-texto p:not(.marca-modal),.modal li{font-size:19px;line-height:1.5}
+.modal .btn{font-size:18px;padding:18px 28px;max-width:none}
+}
