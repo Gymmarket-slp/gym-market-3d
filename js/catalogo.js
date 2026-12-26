@@ -682,8 +682,8 @@ const MAQUINAS=[
  },
  {
   "id": "eliptica-2",
-  "buscar": "elliptical, eliptica",
-  "nombre": "Elliptical",
+  "buscar": "elliptical dual, dual, elliptical, eliptica dual, eliptica",
+  "nombre": "Elliptical Dual",
   "marca": "",
   "seccion": "Cardio",
   "tipo": "maquina",
