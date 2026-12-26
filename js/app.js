@@ -4,7 +4,7 @@ document.querySelectorAll("[data-wa]").forEach(a=>a.href=wa(a.dataset.wa));
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function cargarFoto(img,path){img.onerror=()=>{img.onerror=null;img.alt="Foto próximamente";};img.src=path;}
 document.querySelectorAll("img[data-foto]").forEach(i=>cargarFoto(i,i.dataset.foto));
-// Líneas de gimnasio: una máquina sin "linea" es de la Línea Azul; "ambas" sale en las dos
+// Líneas de gimnasio: una máquina sin "linea" es de Blue Edition; "ambas" sale en las dos
 const lineaDe=m=>m.linea||"azul",esDe=(m,l)=>lineaDe(m)==="ambas"||lineaDe(m)===l;
 let lineaActual=null;
 document.getElementById("lineas-grid").innerHTML=LINEAS.map((l,i)=>`<a class="linea linea-${l.id}${i?"":" linea-principal"}" href="#/linea-${l.id}"><div class="linea-img ${l.tipoFoto==="maquina"?"es-maquina":""}">${l.foto?`<img src="${l.foto}" alt="${l.nombre}" loading="lazy">`:""}</div><div class="linea-info"><p>${l.colores}</p><h3>${l.nombre}</h3><span>${MAQUINAS.some(m=>m.foto&&lineaDe(m)===l.id)?"Ver gimnasio completo":"Fotos muy pronto"}</span></div></a>`).join("");
@@ -133,7 +133,7 @@ function ponerLinea(id){
  document.getElementById("linea-nombre").textContent=l.nombre;
  document.getElementById("linea-texto").textContent=l.texto;
  const f=document.getElementById("linea-foto");f.hidden=!l.foto||l.tipoFoto==="maquina";if(!f.hidden){f.src=l.foto;f.alt=l.nombre;}
- document.getElementById("linea-wa").href=wa(`Hola Gym Market, quiero cotizar el gimnasio completo de la ${l.nombre}, con equipo, control de acceso, sonido e instalación.`);
+ document.getElementById("linea-wa").href=wa(`Hola Gym Market, quiero cotizar el gimnasio completo ${l.nombre}, con equipo, control de acceso, sonido e instalación.`);
  filtrar();
 }
 // 3D listo: solo si modelo3d

@@ -3,7 +3,7 @@
 const LINEAS=[
  {
   "id": "negra",
-  "nombre": "Línea Negra",
+  "nombre": "Black Edition",
   "colores": "Negro con blanco",
   "texto": "Un gimnasio completo en negro con blanco, de estilo sobrio y moderno.",
   "foto": "",
@@ -11,7 +11,7 @@ const LINEAS=[
  },
  {
   "id": "azul",
-  "nombre": "Línea Azul",
+  "nombre": "Blue Edition",
   "colores": "Azul con blanco",
   "texto": "Un gimnasio completo en azul con blanco, con equipo de fuerza, cardio y peso libre.",
   "foto": "fotos/incline-press-hammer.webp",

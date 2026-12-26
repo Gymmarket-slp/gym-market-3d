@@ -374,3 +374,46 @@ body[data-vista="como"] .lineas,body[data-vista="preguntas"] .lineas,body[data-v
 body[data-vista="catalogo"][data-linea=""] .lineas{margin-top:112px;margin-bottom:72px}
 .linea-pronto{display:none;color:var(--gris);font-size:17px;line-height:1.55;margin:0 0 48px}
 .linea-vacia .linea-pronto{display:block}
+
+/* v39: computadora más grande y alineada; el anuncio va después de Cómo trabajamos */
+@media(min-width:1100px){
+:root{--w:min(1480px,88vw);--lado:max(20px,calc((100vw - var(--w))/2))}
+header{height:84px;padding-left:var(--lado)!important;padding-right:var(--lado)!important}
+header img.logo{height:50px}
+.header-nav a{font-size:17px}
+.portada-texto{top:84px;max-width:none;padding:0 var(--lado)}
+.portada-texto>*{max-width:900px}
+.portada h1{font-size:clamp(76px,6.6vw,124px);max-width:9.5em}
+.portada-texto p{font-size:21px;max-width:none}
+.portada .btn{font-size:18px;padding:17px 30px}
+.franja-marcas{padding:28px 20px}.fm-lista{font-size:clamp(22px,1.7vw,30px)}
+.lineas,.promos,.linea-cabeza,.barra-catalogo,main,.como,.faq,.vista-encabezado,.vista-pagina{max-width:var(--w);padding-left:0;padding-right:0}
+.lineas{margin-top:72px}
+.lineas>h2,.como h2,.faq h2{font-size:clamp(44px,3.6vw,64px)}
+.lineas-intro{font-size:20px;max-width:none;margin:14px 0 32px}
+.lineas-grid{gap:22px}
+.lineas-grid:not(:has(.linea-principal img)){grid-template-columns:1fr 1fr}
+.linea{min-height:clamp(460px,34vw,620px)}
+.linea-info{padding:26px 34px;min-height:184px}
+.linea-img.es-maquina{bottom:184px}
+.linea-info h3,.linea-principal h3{font-size:clamp(42px,3.4vw,60px)}
+.linea-info p{font-size:14px}.linea-info span{font-size:18px}
+.como{padding-top:88px;padding-bottom:64px}.faq{padding-top:88px;padding-bottom:88px}
+.como h2,.faq h2{margin-bottom:34px}
+.paso{font-size:20px}.paso span{font-size:44px}.como-nota{font-size:18px}
+.faq summary{font-size:20px}.faq details p{font-size:18px}
+.promos{margin-top:0}
+.promo{min-height:440px}.promo-texto{padding:56px 64px}
+.promo h2{font-size:clamp(48px,4vw,68px)}
+.promo-texto p:not(.promo-etiqueta){font-size:19px;max-width:520px;text-wrap:balance}
+.promo-foto img{max-height:360px}
+.linea-cabeza{padding-top:124px}.linea-texto{font-size:20px;max-width:none}
+.paquete{padding:36px 40px}.paquete h2{font-size:34px}.paquete-grid h3{font-size:20px}.paquete-grid p{font-size:17px}
+.linea-equipo{font-size:40px}
+body[data-vista="catalogo"] .barra-catalogo{top:84px}
+.grid{gap:22px}
+.tarjeta h3{font-size:19px;min-height:47.5px}
+.vista-encabezado,.vista-pagina{padding-top:136px}
+body[data-vista="catalogo"][data-linea=""] .lineas{margin-top:136px}
+.pie-linea{font-size:18px}
+}
