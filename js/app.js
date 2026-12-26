@@ -4,6 +4,11 @@ document.querySelectorAll("[data-wa]").forEach(a=>a.href=wa(a.dataset.wa));
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function cargarFoto(img,path){img.onerror=()=>{img.onerror=null;img.alt="Foto próximamente";};img.src=path;}
 document.querySelectorAll("img[data-foto]").forEach(i=>cargarFoto(i,i.dataset.foto));
+// Líneas de gimnasio: una máquina sin "linea" es de la Línea Azul; "ambas" sale en las dos
+const lineaDe=m=>m.linea||"azul",esDe=(m,l)=>lineaDe(m)==="ambas"||lineaDe(m)===l;
+let lineaActual=null;
+document.getElementById("lineas-grid").innerHTML=LINEAS.map((l,i)=>`<a class="linea linea-${l.id}${i?"":" linea-principal"}" href="#/linea-${l.id}"><div class="linea-img ${l.tipoFoto==="maquina"?"es-maquina":""}">${l.foto?`<img src="${l.foto}" alt="${l.nombre}" loading="lazy">`:""}</div><div class="linea-info"><p>${l.colores}</p><h3>${l.nombre}</h3><span>${MAQUINAS.some(m=>m.foto&&lineaDe(m)===l.id)?"Ver gimnasio completo":"Fotos muy pronto"}</span></div></a>`).join("");
+document.getElementById("paquete-grid").innerHTML=PAQUETE.map(p=>`<article><h3>${p.titulo}</h3><p>${p.texto}</p></article>`).join("");
 const menu=document.getElementById("menu"),main=document.getElementById("catalogo");
 SECCIONES.forEach(sec=>{
  const ms=MAQUINAS.filter(m=>m.seccion===sec&&m.foto);if(!ms.length)return;
@@ -14,7 +19,7 @@ SECCIONES.forEach(sec=>{
   const b=document.createElement("button");b.className="tarjeta";
   b.innerHTML=`${m.modelo3d?`<span class="badge3d">3D</span>`:""}${m.foto?`<div class="foto-wrap"><img ${(sec!==SECCIONES[0]||idx>=4)?'loading="lazy"':""} alt="${m.nombre}${m.marca?" "+m.marca:""}"></div>`:`<div class="sin-foto">Foto próximamente</div>`}<h3>${m.nombre}</h3><p class="marca">${m.marca||""}</p>`;
   if(m.foto)cargarFoto(b.querySelector("img"),m.foto);
-  b.dataset.buscar=(m.nombre+' '+(m.marca||'')+' '+(m.buscar||'')).toLowerCase();b.onclick=()=>abrir(m,true);grid.appendChild(b);
+  b.dataset.buscar=(m.nombre+' '+(m.marca||'')+' '+(m.buscar||'')).toLowerCase();b.dataset.lineas=LINEAS.filter(l=>esDe(m,l.id)).map(l=>l.id).join(" ");b.onclick=()=>abrir(m,true);grid.appendChild(b);
  });
  main.appendChild(s);
 });
@@ -50,12 +55,12 @@ function abrir(m,push){
   car.innerHTML="<ul>"+m.caracteristicas.map(c=>`<li>${c}</li>`).join("")+"</ul>";
  else car.innerHTML="";
  document.getElementById("visor").style.display="none";document.getElementById("m-3d").style.display=m.modelo3d?"":"none";
- const mwa=document.getElementById("m-wa");mwa.textContent=esAcc?"Cotizar por WhatsApp":"Cotizar esta máquina por WhatsApp";mwa.href=wa(`Hola Gym Market, me interesa: ${m.nombre}${m.marca?" "+m.marca:""}. ¿Me pueden dar información y precio?`);
+ const mwa=document.getElementById("m-wa");mwa.textContent=esAcc?"Cotizar por WhatsApp":"Cotizar esta máquina por WhatsApp";mwa.href=wa(`Hola Gym Market, me interesa: ${m.nombre}${m.marca?" "+m.marca:""}${lineaActual?" ("+LINEAS.find(l=>l.id===lineaActual).nombre+")":""}. ¿Me pueden dar información y precio?`);
  modal.classList.add("abierto");document.body.style.overflow="hidden";modal.scrollTop=0;
  if(push)history.pushState({modal:true},"","#"+m.id);
 }
 function cerrar(){modal.classList.remove("abierto");document.body.style.overflow="";if(window.resetZoom)resetZoom();}
-function cerrarModal(){if(history.state&&history.state.modal)history.back();else{cerrar();history.replaceState(null,"","#/catalogo");}}
+function cerrarModal(){if(history.state&&history.state.modal)history.back();else{cerrar();history.replaceState(null,"","#/linea-"+(lineaActual||LINEAS[0].id));}}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("abierto"))cerrarModal();});
 modal.addEventListener("click",e=>{if(e.target===modal)cerrarModal();});
 document.getElementById("m-cerrar").onclick=cerrarModal;
@@ -103,18 +108,34 @@ document.getElementById("m-cerrar").onclick=cerrarModal;
  media.addEventListener("dblclick",e=>e.preventDefault());
 })();
 
-document.getElementById("buscador").addEventListener("input",e=>{
- const q=e.target.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
- document.querySelectorAll(".tarjeta").forEach(t=>{
-  const txt=t.dataset.buscar.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-  t.style.display=txt.includes(q)?"":"none";});
- let visibles=0;
+const buscador=document.getElementById("buscador"),sinAcento=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function filtrar(){
+ const q=sinAcento(buscador.value.trim());let visibles=0,total=0;
  document.querySelectorAll("main section").forEach(s=>{
-  const hay=[...s.querySelectorAll(".tarjeta")].some(t=>t.style.display!=="none");
-  if(hay)visibles++;s.style.display=hay?"":"none";});
- document.getElementById("sin-resultados").hidden=visibles>0;
+  let n=0,enLinea=0;
+  s.querySelectorAll(".tarjeta").forEach(t=>{
+   const suya=!lineaActual||t.dataset.lineas.split(" ").includes(lineaActual);if(suya)enLinea++;
+   const ver=suya&&sinAcento(t.dataset.buscar).includes(q);t.style.display=ver?"":"none";if(ver)n++;});
+  s.style.display=n?"":"none";if(n)visibles++;total+=enLinea;
+  s.querySelector(".conteo").textContent=n;
+  const a=menu.querySelector(`a[data-sec="${s.id}"]`);if(a)a.style.display=enLinea?"":"none";});
+ document.getElementById("sin-resultados").hidden=visibles>0||!total;
+ document.body.classList.toggle("linea-vacia",!total);
  if(q){menu.querySelectorAll("a").forEach(x=>x.classList.remove("activo"));const st=document.getElementById("secciones-texto");if(st)st.textContent="Secciones";}
-});
+}
+buscador.addEventListener("input",filtrar);
+function ponerLinea(id){
+ const l=LINEAS.find(x=>x.id===id)||null;
+ if((l&&l.id)!==lineaActual)buscador.value="";
+ lineaActual=l?l.id:null;document.body.dataset.linea=lineaActual||"";
+ if(!l)return;
+ document.getElementById("linea-colores").textContent=l.colores;
+ document.getElementById("linea-nombre").textContent=l.nombre;
+ document.getElementById("linea-texto").textContent=l.texto;
+ const f=document.getElementById("linea-foto");f.hidden=!l.foto||l.tipoFoto==="maquina";if(!f.hidden){f.src=l.foto;f.alt=l.nombre;}
+ document.getElementById("linea-wa").href=wa(`Hola Gym Market, quiero cotizar el gimnasio completo de la ${l.nombre}, con equipo, control de acceso, sonido e instalación.`);
+ filtrar();
+}
 // 3D listo: solo si modelo3d
 document.getElementById("m-3d").onclick=async()=>{
  const visor=document.getElementById("visor"),foto=document.getElementById("m-foto");
@@ -164,7 +185,7 @@ addEventListener("resize",()=>{if(innerWidth>=860)cerrarMenu();});
   const hrefs={inicio:"#/inicio",catalogo:"#/catalogo",como:"#/como-trabajamos",preguntas:"#/preguntas",contacto:"#/contacto"};
   document.querySelectorAll(".header-nav a,.panel-menu a").forEach(a=>{const es=a.getAttribute("href")===hrefs[vista];a.classList.toggle("actual",es);if(es)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   Object.entries(vistas).forEach(([k,el])=>{if(el)el.hidden=k!==vista;});
-  const titulos={inicio:"Gym Market | Catálogo de equipo para gimnasio",catalogo:"Catálogo | Gym Market",como:"Cómo trabajamos | Gym Market",preguntas:"Preguntas frecuentes | Gym Market",contacto:"Contacto | Gym Market"};
+  const titulos={inicio:"Gym Market | Gimnasios completos",catalogo:"Gimnasios completos | Gym Market",como:"Cómo trabajamos | Gym Market",preguntas:"Preguntas frecuentes | Gym Market",contacto:"Contacto | Gym Market"};
   document.title=titulos[vista]||titulos.inicio;
   if(desplazar&&cambio)window.scrollTo({top:0,behavior:"instant"});
  }
@@ -172,12 +193,14 @@ addEventListener("resize",()=>{if(innerWidth>=860)cerrarMenu();});
   cerrarMenu();
   const h=location.hash;
   const m=MAQUINAS.find(x=>"#"+x.id===h);
-  if(m){mostrar("catalogo",false);abrir(m,false);return;}
+  if(m){ponerLinea(lineaActual&&esDe(m,lineaActual)?lineaActual:LINEAS.find(l=>esDe(m,l.id)).id);mostrar("catalogo",false);abrir(m,false);return;}
   cerrar();
-  if(Object.prototype.hasOwnProperty.call(rutas,h)){mostrar(rutas[h],true);return;}
+  const lin=LINEAS.find(l=>h==="#/linea-"+l.id);
+  if(lin){const otra=lin.id!==lineaActual;ponerLinea(lin.id);mostrar("catalogo",true);document.title=lin.nombre+" | Gym Market";if(otra)window.scrollTo({top:0,behavior:"instant"});return;}
+  if(Object.prototype.hasOwnProperty.call(rutas,h)){ponerLinea(null);mostrar(rutas[h],true);return;}
   const sec=document.getElementById(h.slice(1));
-  if(sec&&sec.closest("main")){mostrar("catalogo",false);requestAnimationFrame(()=>sec.scrollIntoView({behavior:"instant"}));return;}
-  mostrar("inicio",true);
+  if(sec&&sec.closest("main")){if(!lineaActual||!sec.offsetParent&&sec.style.display==="none")ponerLinea(LINEAS.find(l=>[...sec.querySelectorAll(".tarjeta")].some(t=>t.dataset.lineas.split(" ").includes(l.id))).id);mostrar("catalogo",false);requestAnimationFrame(()=>sec.scrollIntoView({behavior:"instant"}));return;}
+  ponerLinea(null);mostrar("inicio",true);
  }
  window.addEventListener("hashchange",ruta);
  window.addEventListener("popstate",ruta);

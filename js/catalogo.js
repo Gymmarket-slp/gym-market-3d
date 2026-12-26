@@ -1,4 +1,4 @@
-const SECCIONES=["Pecho", "Espalda", "Hombro", "Brazo", "Pierna y glúteo", "Abdomen y espalda baja", "Cardio", "Peso libre", "Bancas y racks"];
+const SECCIONES=["Pecho", "Espalda", "Hombro", "Brazo", "Pierna y glúteo", "Abdomen y espalda baja", "Cardio", "Peso libre", "Bancas y racks", "Control de acceso", "Audio y sonido"];
 const MAQUINAS=[
  {
   "id": "press-de-pecho",
