@@ -636,7 +636,7 @@ const MAQUINAS=[
   "marca": "",
   "seccion": "Cardio",
   "tipo": "maquina",
-  "foto": "fotos/caminadora.webp",
+  "foto": "fotos/caminadora-2.webp",
   "modelo3d": "",
   "ejercicio": "Caminar, trotar o correr",
   "musculos": "Piernas y sistema cardiovascular",
@@ -705,6 +705,23 @@ const MAQUINAS=[
   "seccion": "Cardio",
   "tipo": "maquina",
   "foto": "fotos/eliptica-amt.webp",
+  "modelo3d": "",
+  "ejercicio": "Cardio en elíptica",
+  "musculos": "Todo el cuerpo",
+  "caracteristicas": [
+   "Movimiento natural y fluido",
+   "Bajo impacto en articulaciones",
+   "Trabaja brazos y piernas al mismo tiempo"
+  ]
+ },
+ {
+  "id": "eliptica-amt-2",
+  "buscar": "adaptive motion trainer, amt, elliptical, eliptica amt, eliptica",
+  "nombre": "Adaptive Motion Trainer",
+  "marca": "Precor",
+  "seccion": "Cardio",
+  "tipo": "maquina",
+  "foto": "fotos/eliptica-amt-2.webp",
   "modelo3d": "",
   "ejercicio": "Cardio en elíptica",
   "musculos": "Todo el cuerpo",
