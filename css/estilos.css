@@ -330,3 +330,4 @@ body[data-vista]:not([data-vista="inicio"]) .franja-marcas{display:none!importan
 @media(prefers-reduced-motion:reduce){.promos-pista{scroll-behavior:auto}}
 body[data-vista]:not([data-vista="inicio"]) .promos{display:none!important}
 .tarjeta{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+@media(max-width:600px){.portada h1{font-size:clamp(32px,10.4vw,44px)}}
