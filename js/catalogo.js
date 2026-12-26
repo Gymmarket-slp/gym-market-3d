@@ -719,7 +719,7 @@ const MAQUINAS=[
   "buscar": "dumbbells, pesas, juego de mancuernas con rack",
   "nombre": "Dumbbell Set with Rack",
   "marca": "",
-  "seccion": "Peso libre",
+  "seccion": "Bancas y racks",
   "tipo": "accesorio",
   "foto": "fotos/mancuernas-negras-rack.webp",
   "modelo3d": "",
