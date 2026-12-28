@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="theme-color" content="#111318">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=46">
+<link rel="stylesheet" href="css/estilos.css?v=47">
 </head><body>
 <header><a class="logo-inicio" href="#/inicio" aria-label="Gym Market, ir al inicio"><img class="logo" data-foto="img/logo-horizontal-negro.png" alt="Gym Market"></a><nav class="header-nav" aria-label="Menú principal"><a href="#/catalogo">Gimnasios</a><a href="#/como-trabajamos">Cómo trabajamos</a><a href="#/preguntas">Preguntas frecuentes</a><a href="#/contacto">Contacto</a></nav><div class="header-acciones"><a class="btn btn-azul" target="_blank" rel="noopener" data-wa="Hola Gym Market, quiero cotizar equipo para mi gimnasio.">Cotizar</a><button class="btn-menu" id="btn-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="panel-menu"><span></span><span></span><span></span></button></div>
 <nav class="panel-menu" id="panel-menu" aria-label="Menú principal" aria-hidden="true">
@@ -36,15 +36,18 @@
 <div class="franja-marcas" aria-label="Marcas en nuestro catálogo"><span class="fm-titulo">Marcas en nuestro catálogo</span><span class="fm-lista"><span>Hammer Strength</span> · <span>Hoist</span> · <span>Life Fitness</span> · <span>Precor</span> · <span>Cybex</span></span></div>
 <section class="lineas" id="lineas" aria-label="Estilos de gimnasio"><p class="vista-etiqueta">Paquete completo</p><h2>Elige el estilo de tu gimnasio</h2><p class="lineas-intro">El paquete incluye las máquinas. Audio, cámaras, control de acceso y demás extras se cotizan aparte, para que armes tu gimnasio completo a tu medida.</p><div class="lineas-grid" id="lineas-grid"></div></section>
 <section class="extras" id="extras" aria-label="Extras para tu gimnasio"><p class="vista-etiqueta">Extras con costo aparte</p><h2>Agrega lo que necesites</h2><p class="lineas-intro">El paquete es solo el equipo. Estos extras se suman a tu cotización.</p><div class="extras-grid">
-<article class="extra-card"><h3>Paquete de audio</h3><p>Bocinas y sonido para todo tu espacio.</p><button class="btn btn-azul btn-extra" type="button" data-extra="Paquete de audio">Agregar</button></article>
-<article class="extra-card"><h3>Paquete de cámaras y video</h3><p>Cámaras instaladas y configuradas para cuidar tu gimnasio.</p><button class="btn btn-azul btn-extra" type="button" data-extra="Paquete de cámaras y video">Agregar</button></article>
-<article class="extra-card"><h3>Paquete de control de acceso</h3><p>La entrada de tu gimnasio, para que solo pasen tus clientes.</p><button class="btn btn-azul btn-extra" type="button" data-extra="Paquete de control de acceso">Agregar</button></article>
+<article class="extra-card"><h3><a href="#/extra-audio" data-ver-extra="audio">Paquete de audio</a></h3><p>Bocinas y sonido para todo tu espacio. Pica para ver el catálogo.</p><button class="btn btn-azul btn-extra" type="button" data-extra="Paquete de audio">Agregar</button></article>
+<article class="extra-card"><h3><a href="#/extra-camaras" data-ver-extra="camaras">Paquete de cámaras y video</a></h3><p>Cámaras instaladas y configuradas para cuidar tu gimnasio. Pica para ver el catálogo.</p><button class="btn btn-azul btn-extra" type="button" data-extra="Paquete de cámaras y video">Agregar</button></article>
+<article class="extra-card"><h3><a href="#/extra-acceso" data-ver-extra="acceso">Paquete de control de acceso</a></h3><p>La entrada de tu gimnasio, para que solo pasen tus clientes. Pica para ver el catálogo.</p><button class="btn btn-azul btn-extra" type="button" data-extra="Paquete de control de acceso">Agregar</button></article>
 </div>
 <div class="canasta" id="canasta"><h3>Tu cotización</h3><p>Elige tu paquete y los extras que quieras. Al enviar, te atendemos por WhatsApp.</p>
 <label><input type="radio" name="paquete" value="Blue Edition Pro"> Blue Edition Pro</label>
 <label><input type="radio" name="paquete" value="Black Edition Basic"> Black Edition Basic</label>
 <p id="canasta-resumen">Todavía no eliges paquete ni extras.</p>
 <a class="btn btn-verde" id="canasta-wa" target="_blank" rel="noopener">Enviar mi cotización por WhatsApp</a></div></section>
+<section class="extra-detalle" id="extra-audio" hidden><a href="#/extras" data-volver-extras>← Volver a extras</a><h2>Audio y sonido</h2><p>Aquí verás el catálogo de audio: bocinas, amplificadores y todo el sonido de tu gimnasio, ya instalado y configurado.</p><p class="linea-pronto">Muy pronto verás aquí los productos. Mientras, agrégalo a tu cotización y te damos la información por WhatsApp.</p></section>
+<section class="extra-detalle" id="extra-camaras" hidden><a href="#/extras" data-volver-extras>← Volver a extras</a><h2>Cámaras y video</h2><p>Aquí verás el catálogo de cámaras y video para cuidar tu gimnasio, ya instaladas y configuradas.</p><p class="linea-pronto">Muy pronto verás aquí los productos. Mientras, agrégalo a tu cotización y te damos la información por WhatsApp.</p></section>
+<section class="extra-detalle" id="extra-acceso" hidden><a href="#/extras" data-volver-extras>← Volver a extras</a><h2>Control de acceso</h2><p>Aquí verás el catálogo de control de acceso: la entrada de tu gimnasio para que solo pasen tus clientes.</p><p class="linea-pronto">Muy pronto verás aquí los productos. Mientras, agrégalo a tu cotización y te damos la información por WhatsApp.</p></section>
 <section class="linea-cabeza" id="linea-cabeza" aria-label="Gimnasio completo"><a class="linea-volver" href="#/catalogo">← Ver los estilos</a><p class="vista-etiqueta" id="linea-colores"></p><h1 id="linea-nombre"></h1><p class="linea-texto" id="linea-texto"></p><img class="linea-foto" id="linea-foto" alt="" hidden>
 <div class="paquete"><h2>Tu paquete y extras</h2><p>El paquete es solo el equipo. Los extras tienen costo aparte y se suman a tu cotización.</p><div class="paquete-grid" id="paquete-grid"></div><a class="btn btn-azul" id="linea-wa" target="_blank" rel="noopener">Cotizar este gimnasio</a></div><p class="linea-pronto">Muy pronto verás aquí todo el equipo de este gimnasio. Mientras, pídenos la información por WhatsApp.</p><h2 class="linea-equipo" id="linea-equipo">Equipo de este gimnasio</h2></section>
 <div class="barra-catalogo"><div class="buscador-wrap"><input id="buscador" type="search" placeholder="Buscar máquina…" aria-label="Buscar máquina"></div>
@@ -120,5 +123,5 @@
 <button class="btn btn-azul" id="m-3d" style="display:none">Ver en 3D</button>
 <a class="btn btn-verde" id="m-wa" target="_blank" rel="noopener">Cotizar esta máquina por WhatsApp</a>
 </div></div></div></div>
-<script src="js/catalogo.js?v=46"></script><script src="js/lineas.js?v=46"></script><script src="js/app.js?v=46"></script>
+<script src="js/catalogo.js?v=47"></script><script src="js/lineas.js?v=47"></script><script src="js/app.js?v=47"></script>
 </body></html>
