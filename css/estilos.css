@@ -443,3 +443,15 @@ body[data-vista="catalogo"][data-linea=""] .lineas{margin-top:136px}
 .modal .modal-texto p:not(.marca-modal),.modal li{font-size:19px;line-height:1.5}
 .modal .btn{font-size:18px;padding:18px 28px;max-width:none}
 }
+
+.extras{max-width:1100px;margin:40px auto 8px;padding:0 16px}
+.extras>h2{font-size:clamp(28px,5vw,44px);line-height:1.05}
+.extras-grid{display:grid;gap:14px}
+.extra-card{background:#F6F7F9;border-radius:18px;padding:24px}
+.extra-card p{color:var(--gris);margin:8px 0 16px;line-height:1.5}
+.canasta{background:#111318;color:#fff;border-radius:18px;padding:24px;margin-top:18px}
+.canasta p{color:#C9CED6;margin:8px 0 14px;line-height:1.5}
+.canasta label{display:block;margin:8px 0;font-weight:700}
+.canasta .btn{width:auto;margin-top:10px}
+@media(min-width:860px){.extras-grid{grid-template-columns:repeat(3,1fr)}}
+body[data-vista="como"] .extras,body[data-vista="preguntas"] .extras,body[data-vista="contacto"] .extras{display:none}
