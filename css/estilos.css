@@ -460,3 +460,6 @@ body[data-vista="como"] .extras,body[data-vista="preguntas"] .extras,body[data-v
 .extra-detalle{max-width:1100px;margin:30px auto;padding:0 16px}
 .extra-detalle h2{font-size:clamp(28px,5vw,44px);margin:10px 0}
 .extra-detalle p{color:var(--gris);line-height:1.55;max-width:640px}
+
+body.extra-abierto .portada,body.extra-abierto .franja-marcas,body.extra-abierto .lineas,body.extra-abierto .extras,body.extra-abierto .linea-cabeza,body.extra-abierto .barra-catalogo,body.extra-abierto main,body.extra-abierto .como,body.extra-abierto .promos,body.extra-abierto .faq{display:none!important}
+.extra-detalle{margin-top:112px;min-height:60vh}
