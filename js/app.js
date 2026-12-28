@@ -241,7 +241,7 @@ pintarCanasta();
 
 // Ver catálogo de cada extra
 document.querySelectorAll("[data-ver-extra]").forEach(a=>a.addEventListener("click",e=>{
- e.preventDefault();
+ e.preventDefault(); history.pushState({extra:a.dataset.verExtra},"","#/extra-"+a.dataset.verExtra);
  document.querySelectorAll(".extra-detalle").forEach(d=>d.hidden=true);
  const d=document.getElementById("extra-"+a.dataset.verExtra); d.hidden=false; document.body.classList.add("extra-abierto"); window.scrollTo({top:0});
 }));
@@ -259,4 +259,12 @@ document.querySelectorAll(".extra-card").forEach(card=>{
   if(e.target.closest(".btn-extra"))return;
   card.querySelector("[data-ver-extra]").click();
  });
+});
+
+// Gesto atrás del celular cierra el extra, no la página
+addEventListener("popstate",()=>{
+ if(document.body.classList.contains("extra-abierto")){
+  document.querySelectorAll(".extra-detalle").forEach(d=>d.hidden=true);
+  document.body.classList.remove("extra-abierto");
+ }
 });
