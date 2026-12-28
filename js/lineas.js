@@ -14,14 +14,14 @@ const LINEAS=[
   "nombre": "Blue Edition Pro",
   "colores": "Azul con blanco",
   "texto": "Un gimnasio completo en azul con blanco, con equipo de fuerza, cardio y peso libre.",
-  "foto": "fotos/incline-press-hammer.webp",
-  "tipoFoto": "maquina"
+  "foto": "img/blue-edition.webp",
+  "tipoFoto": "general"
  }
 ];
-// El paquete es solo equipo; lo demás es extra con costo aparte
+// Lo que se muestra al final de cada gimnasio
 const PAQUETE=[
- {"titulo": "Paquete: equipo", "texto": "Fuerza, cardio y peso libre. Esto es lo que incluye el paquete."},
- {"titulo": "Extra: control de acceso", "texto": "La entrada de tu gimnasio. Costo extra."},
- {"titulo": "Extra: audio y cámaras", "texto": "Sonido, video y cámaras para tu espacio. Costo extra."},
- {"titulo": "Envío e instalación", "texto": "Se cotiza según tu estado y el acceso a tu espacio."}
+ {"titulo": "Equipo completo", "texto": "Fuerza, cardio y peso libre. Incluido en el gimnasio."},
+ {"titulo": "Envío e instalación", "texto": "Se cotiza según tu estado y el acceso a tu espacio."},
+ {"titulo": "Control de acceso", "texto": "Opcional. La entrada de tu gimnasio."},
+ {"titulo": "Audio y cámaras", "texto": "Opcional. Sonido y video para tu espacio."}
 ];
