@@ -243,10 +243,11 @@ pintarCanasta();
 document.querySelectorAll("[data-ver-extra]").forEach(a=>a.addEventListener("click",e=>{
  e.preventDefault();
  document.querySelectorAll(".extra-detalle").forEach(d=>d.hidden=true);
- const d=document.getElementById("extra-"+a.dataset.verExtra); d.hidden=false; d.scrollIntoView({behavior:"smooth"});
+ const d=document.getElementById("extra-"+a.dataset.verExtra); d.hidden=false; document.body.classList.add("extra-abierto"); window.scrollTo({top:0});
 }));
 document.querySelectorAll("[data-volver-extras]").forEach(a=>a.addEventListener("click",e=>{
  e.preventDefault();
  document.querySelectorAll(".extra-detalle").forEach(d=>d.hidden=true);
+ document.body.classList.remove("extra-abierto");
  document.getElementById("extras").scrollIntoView({behavior:"smooth"});
 }));
