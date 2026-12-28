@@ -560,3 +560,37 @@ body.con-cot .wa-flotante{display:none}
 .paquete-nota{color:var(--gris);font-size:15px;margin-top:10px}.paquete-nota a{color:var(--oscuro);font-weight:600;text-underline-offset:3px}
 .cot-lista li{grid-template-columns:76px 1fr auto}.cot-foto{grid-row:1}.cot-nombre{grid-column:2}.cot-quitar{grid-column:3}
 .cot-total{flex-direction:column;gap:4px}
+
+/* v53: portada con gimnasio completo, resumen arriba y secciones en filas */
+@media(min-width:860px){.portada-foto{object-position:right 45%}}
+@media(max-width:859px){.portada:after{background:linear-gradient(to top,rgba(10,12,16,.96) 0%,rgba(10,12,16,.86) 42%,rgba(10,12,16,.18) 78%,rgba(10,12,16,.1) 100%)}}
+.tarjeta-abrir{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
+.linea-cifras{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #E3E7EC;border-radius:16px}
+.linea-cifras li{padding:14px 6px;text-align:center;font-size:12.5px;line-height:1.25;color:var(--gris)}
+.linea-cifras li+li{border-left:1px solid #E3E7EC}
+.linea-cifras strong{display:block;font-family:'Barlow Condensed','Open Sans',sans-serif;font-size:32px;line-height:1.05;color:var(--oscuro);margin-bottom:4px}
+.linea-aparte{color:var(--gris);font-size:14.5px;margin-top:12px}
+#linea-avisame,#linea-otra{display:none}
+.linea-vacia .linea-cifras,.linea-vacia .linea-aparte,.linea-vacia #linea-agregar,.linea-vacia #linea-wa{display:none}
+.linea-vacia #linea-avisame,.linea-vacia #linea-otra{display:inline-block}
+body.linea-vacia[data-vista="catalogo"]:not([data-linea=""]) .paquete{display:none}
+.linea-vacia .linea-cabeza{min-height:62vh}
+.fila-cabeza{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+main section .fila-cabeza h2{margin:0}
+.fila-control{display:flex;align-items:center;gap:8px;flex:none}
+.ver-todas{border:0;background:none;font:inherit;font-weight:600;font-size:15px;color:#0075C4;cursor:pointer;padding:10px 0;white-space:nowrap}.ver-todas:hover{text-decoration:underline;text-underline-offset:4px}
+.fila-flecha{display:none;width:42px;height:42px;border-radius:50%;border:1.5px solid #D5DAE1;background:#fff;color:var(--oscuro);font-size:24px;line-height:1;padding:0 0 4px;cursor:pointer}
+.fila-flecha:hover{border-color:var(--azul);color:var(--azul)}.fila-flecha:disabled{opacity:.35;cursor:default;border-color:#D5DAE1;color:var(--oscuro)}
+@media(min-width:860px){.fila-flecha{display:block}.fila-control{gap:12px}.ver-todas{margin-right:8px}.abierta .fila-flecha{display:none}}
+.cabe .fila-control,.buscando .fila-control{display:none}
+body:not(.buscando) main section:not(.abierta) .grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 14px)/2.25);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:4px 16px 12px;margin:-4px -16px 0;scroll-padding:16px}
+body:not(.buscando) main section:not(.abierta) .grid::-webkit-scrollbar{display:none}
+body:not(.buscando) main section:not(.abierta) .tarjeta{scroll-snap-align:start}
+@media(min-width:700px){body:not(.buscando) main section:not(.abierta) .grid{grid-auto-columns:calc((100% - 28px)/3)}}
+@media(min-width:1000px){body:not(.buscando) main section:not(.abierta) .grid{grid-auto-columns:calc((100% - 42px)/4);padding:4px 0 12px;margin:-4px 0 0;scroll-padding:0}}
+@media(min-width:1100px){body:not(.buscando) main section:not(.abierta) .grid{grid-auto-columns:calc((100% - 66px)/4)}.linea-cifras{max-width:760px}.linea-cifras li{font-size:17px;padding:20px 12px}.linea-cifras strong{font-size:50px}.linea-aparte{font-size:18px}.ver-todas{font-size:17px}}
+@media(max-width:859px){main section{padding-top:36px}}
+@media(min-width:860px){.paquete-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:860px){.portada-foto{object-position:right 40%}.portada:after{background:linear-gradient(90deg,rgba(10,12,16,.94) 0%,rgba(10,12,16,.84) 40%,rgba(10,12,16,.35) 62%,rgba(10,12,16,.08) 80%)}}
+main section h2 .conteo{white-space:nowrap}
+@media(max-width:480px){main section .fila-cabeza h2{font-size:25px;letter-spacing:0}.conteo{font-size:18px}}

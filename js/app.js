@@ -9,14 +9,14 @@ const lineaDe=m=>m.linea||"azul",esDe=(m,l)=>lineaDe(m)==="ambas"||lineaDe(m)===
 let lineaActual=null;
 // Un gimnasio sin fotos se muestra después; cuando tenga fotos vuelve a su lugar solo
 const conFotos=l=>!!l.foto||MAQUINAS.some(m=>m.foto&&lineaDe(m)===l.id),LINEAS_ORDEN=[...LINEAS].sort((a,b)=>conFotos(b)-conFotos(a));
-document.getElementById("lineas-grid").innerHTML=LINEAS_ORDEN.map((l,i)=>`<a class="linea linea-${l.id}${i?"":" linea-principal"}${conFotos(l)?"":" linea-pendiente"}" href="#/linea-${l.id}"><div class="linea-img ${l.tipoFoto==="maquina"?"es-maquina":""}">${l.foto?`<img src="${l.foto}" alt="${l.nombre}" loading="lazy">`:""}</div>${conFotos(l)?"":`<span class="linea-aviso">Próximamente</span>`}<div class="linea-info"><p>${l.colores}</p><h3>${l.nombre}</h3><span>${conFotos(l)?"Ver el equipo":"Pedir información"}</span></div></a>`).join("");
+document.getElementById("lineas-grid").innerHTML=LINEAS_ORDEN.map((l,i)=>`<a class="linea linea-${l.id}${i?"":" linea-principal"}${conFotos(l)?"":" linea-pendiente"}" href="#/linea-${l.id}"><div class="linea-img ${l.tipoFoto==="maquina"?"es-maquina":""}">${l.foto?`<img src="${l.foto}" alt="${l.nombre}" loading="lazy">`:""}</div>${conFotos(l)?"":`<span class="linea-aviso">Próximamente</span>`}<div class="linea-info"><p>${l.colores}</p><h3>${l.nombre}</h3><span>${conFotos(l)?"Ver el equipo":"Avísame cuando esté disponible"}</span></div></a>`).join("");
 document.getElementById("paquete-grid").innerHTML=PAQUETE.map(p=>`<article><h3>${p.titulo}</h3><p>${p.texto}</p></article>`).join("");
 const menu=document.getElementById("menu"),main=document.getElementById("catalogo");
 SECCIONES.forEach(sec=>{
  const ms=MAQUINAS.filter(m=>m.seccion===sec&&m.foto);if(!ms.length)return;
  const a=document.createElement("a");a.href="#"+slug(sec);a.textContent=sec;a.dataset.sec=slug(sec);menu.appendChild(a);
  const s=document.createElement("section");s.id=slug(sec);
- s.innerHTML=`<h2>${sec} <span class="conteo">${ms.length}</span></h2><div class="grid"></div>`;const grid=s.querySelector(".grid");
+ s.innerHTML=`<div class="fila-cabeza"><h2>${sec} <span class="conteo">${ms.length}</span></h2><div class="fila-control"><button class="ver-todas" type="button" aria-expanded="false">Ver todas</button><button class="fila-flecha" type="button" data-mover="-1" aria-label="Ver anteriores de ${sec}">‹</button><button class="fila-flecha" type="button" data-mover="1" aria-label="Ver más de ${sec}">›</button></div></div><div class="grid"></div>`;const grid=s.querySelector(".grid");
  ms.forEach((m,idx)=>{
   const b=document.createElement("article");b.className="tarjeta";
   b.innerHTML=`<button class="tarjeta-abrir" type="button">${m.modelo3d?`<span class="badge3d">3D</span>`:""}${m.foto?`<div class="foto-wrap"><img ${(sec!==SECCIONES[0]||idx>=4)?'loading="lazy"':""} alt="${m.nombre}${m.marca?" "+m.marca:""}"></div>`:`<div class="sin-foto">Foto próximamente</div>`}<h3>${m.nombre}</h3><p class="marca">${m.marca||""}</p></button>`;
@@ -25,6 +25,13 @@ SECCIONES.forEach(sec=>{
  });
  main.appendChild(s);
 });
+// Cada sección es una fila que se desliza; "Ver todas" la abre completa
+function ajustarFilas(){document.querySelectorAll("main section").forEach(s=>{const g=s.querySelector(".grid");if(!g.clientWidth)return;const abierta=s.classList.contains("abierta"),sobra=g.scrollWidth>g.clientWidth+4;
+ s.classList.toggle("cabe",!abierta&&!sobra);const [a,b]=s.querySelectorAll(".fila-flecha");a.disabled=g.scrollLeft<4;b.disabled=g.scrollLeft>g.scrollWidth-g.clientWidth-4;});}
+main.addEventListener("click",e=>{const b=e.target.closest(".ver-todas,.fila-flecha");if(!b)return;const s=b.closest("section"),g=s.querySelector(".grid");
+ if(b.dataset.mover)g.scrollBy({left:b.dataset.mover*g.clientWidth*.9,behavior:"smooth"});
+ else{const si=s.classList.toggle("abierta");b.textContent=si?"Ver menos":"Ver todas";b.setAttribute("aria-expanded",String(si));if(!si){g.scrollLeft=0;s.scrollIntoView({behavior:"instant"});}ajustarFilas();}});
+main.addEventListener("scroll",ajustarFilas,{passive:true,capture:true});addEventListener("resize",ajustarFilas);
 const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(scrollY<main.offsetTop-innerHeight*0.45){menu.querySelectorAll("a").forEach(a=>a.classList.remove("activo"));return;}if(e.isIntersecting&&!document.getElementById("buscador").value.trim()){
  menu.querySelectorAll("a").forEach(a=>a.classList.toggle("activo",a.dataset.sec===e.target.id));
  const act=menu.querySelector("a.activo");const st=document.getElementById("secciones-texto");if(st)st.textContent=act?act.textContent:"Secciones";
@@ -123,7 +130,7 @@ function filtrar(){
   s.querySelector(".conteo").textContent=n;
   const a=menu.querySelector(`a[data-sec="${s.id}"]`);if(a)a.style.display=enLinea?"":"none";});
  document.getElementById("sin-resultados").hidden=visibles>0||!total;
- document.body.classList.toggle("linea-vacia",!total);
+ document.body.classList.toggle("linea-vacia",!total);document.body.classList.toggle("buscando",!!q);requestAnimationFrame(ajustarFilas);
  if(q){menu.querySelectorAll("a").forEach(x=>x.classList.remove("activo"));const st=document.getElementById("secciones-texto");if(st)st.textContent="Secciones";}
 }
 buscador.addEventListener("input",filtrar);
@@ -134,7 +141,9 @@ function ponerLinea(id){
  if(!l)return;
  document.getElementById("linea-colores").textContent=l.colores;
  document.getElementById("linea-nombre").textContent=l.nombre;
- const total=MAQUINAS.filter(m=>m.foto&&esDe(m,l.id)).length;document.getElementById("linea-texto").textContent=l.texto;document.getElementById("linea-equipo").innerHTML=`Equipo incluido <span class="conteo">${total}</span>`;
+ const total=MAQUINAS.filter(m=>m.foto&&esDe(m,l.id)).length;document.getElementById("linea-texto").textContent=l.texto;const cuantas=f=>MAQUINAS.filter(m=>m.foto&&esDe(m,l.id)&&f(m.seccion)).length,otras=["Cardio","Peso libre","Bancas y racks"];
+ document.getElementById("linea-cifras").innerHTML=[["Fuerza",cuantas(s=>!otras.includes(s))],...otras.map(o=>[o,cuantas(s=>s===o)])].filter(x=>x[1]).map(([n,c])=>`<li><strong>${c}</strong>${n}</li>`).join("");
+ document.getElementById("linea-avisame").href=wa(`Hola Gym Market, avísenme cuando esté disponible ${l.nombre}.`);document.getElementById("linea-equipo").innerHTML=`Equipo incluido <span class="conteo">${total}</span>`;
  const f=document.getElementById("linea-foto");f.hidden=!l.foto||l.tipoFoto==="maquina";if(!f.hidden){f.src=l.foto;f.alt=l.nombre;}
  document.getElementById("linea-wa").href=wa(`Hola Gym Market, quiero cotizar el gimnasio completo ${l.nombre}.`);
  filtrar();
@@ -182,7 +191,7 @@ const EXTRAS=["Paquete de audio","Paquete de cámaras y video","Paquete de contr
 const iconoExtra=c=>{const b=[...document.querySelectorAll(".extra-card .btn-extra")].find(x=>"e-"+x.dataset.extra===c);return b?b.closest(".extra-card").querySelector(".extra-icono").innerHTML:"";};
 const lista=new Set(),$=id=>document.getElementById(id);
 function datoDe(c){const t=c[0],id=c.slice(2);
- if(t==="g"){const l=LINEAS.find(x=>x.id===id);return l&&{nombre:"Gimnasio completo "+l.nombre,detalle:"Todo el equipo incluido",foto:l.foto,url:"#/linea-"+id};}
+ if(t==="g"){const l=LINEAS.find(x=>x.id===id);return l&&conFotos(l)&&{nombre:"Gimnasio completo "+l.nombre,detalle:"Todo el equipo incluido",foto:l.foto,url:"#/linea-"+id};}
  return EXTRAS.includes(id)&&{nombre:id,detalle:"Extra"};}
 function poner(c){if(c[0]==="g")[...lista].forEach(x=>{if(x[0]==="g")lista.delete(x);});lista.add(c);}
 try{const g=JSON.parse(localStorage.getItem(LLAVE)||"[]");if(Array.isArray(g))g.forEach(c=>{if(typeof c==="string"&&datoDe(c))poner(c);});}catch(e){}
@@ -200,6 +209,7 @@ function pintarCotizacion(){
  try{localStorage.setItem(LLAVE,JSON.stringify([...lista]));}catch(e){}
  const total=lista.size,ex=[...lista].filter(c=>c[0]==="e").length,txt=[total>ex?"1 gimnasio":"",ex?ex+(ex===1?" extra":" extras"):""].filter(Boolean).join(" + ");
  $("carrito-num").textContent=total;$("carrito-num").hidden=!total;$("barra-cot-texto").textContent=txt;$("cot-total").textContent=txt;
+ document.querySelectorAll("[data-cotizar]").forEach(a=>a.setAttribute("href",total?"#/cotizacion":"#/catalogo"));
  $("cot-vacia").hidden=total>0;$("cot-llena").hidden=!total;
  $("cot-lista").innerHTML=orden().map(c=>{const d=datoDe(c);
   return`<li data-clave="${c}"><div class="cot-foto">${d.foto?`<img src="${d.foto}" alt="" class="general">`:iconoExtra(c)}</div><div class="cot-nombre">${d.url?`<a href="${d.url}">${d.nombre}</a>`:`<strong>${d.nombre}</strong>`}<span>${d.detalle||""}</span></div><button class="cot-quitar" type="button" data-quitar aria-label="Quitar ${d.nombre}">Quitar</button></li>`;}).join("");
@@ -228,7 +238,7 @@ document.querySelectorAll(".btn-extra").forEach(b=>b.addEventListener("click",()
   document.querySelectorAll(".header-nav a,.panel-menu a").forEach(a=>{const es=a.getAttribute("href")===hrefs[vista];a.classList.toggle("actual",es);if(es)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   Object.entries(vistas).forEach(([k,el])=>{if(el)el.hidden=k!==vista;});
   const titulos={inicio:"Gym Market | Gimnasios completos",catalogo:"Gimnasios completos | Gym Market",como:"Cómo trabajamos | Gym Market",preguntas:"Preguntas frecuentes | Gym Market",contacto:"Contacto | Gym Market",cotizacion:"Mi cotización | Gym Market"};
-  pintarBotones();pintarBarra();
+  pintarBotones();pintarBarra();requestAnimationFrame(ajustarFilas);
   document.title=titulos[vista]||titulos.inicio;
   detalles.forEach(d=>{d.hidden=vista!=="extra"||"#/"+d.id!==location.hash;});
   if(desplazar&&(cambio||vista==="extra"))window.scrollTo({top:0,behavior:"instant"});

@@ -20,7 +20,6 @@ const LINEAS=[
 ];
 // Lo que se muestra al final de cada gimnasio
 const PAQUETE=[
- {"titulo": "Equipo completo", "texto": "Fuerza, cardio y peso libre. Incluido en el gimnasio."},
  {"titulo": "Envío e instalación", "texto": "Se cotiza según tu estado y el acceso a tu espacio."},
  {"titulo": "Control de acceso", "texto": "Opcional. La entrada de tu gimnasio."},
  {"titulo": "Audio y cámaras", "texto": "Opcional. Sonido y video para tu espacio."}
