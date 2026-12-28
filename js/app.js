@@ -133,7 +133,7 @@ function ponerLinea(id){
  document.getElementById("linea-nombre").textContent=l.nombre;
  document.getElementById("linea-texto").textContent=l.texto;
  const f=document.getElementById("linea-foto");f.hidden=!l.foto||l.tipoFoto==="maquina";if(!f.hidden){f.src=l.foto;f.alt=l.nombre;}
- document.getElementById("linea-wa").href=wa(`Hola Gym Market, quiero cotizar el gimnasio completo ${l.nombre}, con equipo, control de acceso, sonido e instalación.`);
+ document.getElementById("linea-wa").href=wa(`Hola Gym Market, quiero cotizar el gimnasio completo ${l.nombre}, solo el equipo. Los extras se cotizan aparte.`);
  filtrar();
 }
 // 3D listo: solo si modelo3d
@@ -220,3 +220,21 @@ addEventListener("resize",()=>{if(innerWidth>=860)cerrarMenu();});
   if(!quieto)t=setInterval(()=>{if(!pausa&&document.body.dataset.vista!=="catalogo"&&!document.hidden&&!(modal&&modal.classList.contains("abierto")))ir(i+1);},5000);
  }
 })();
+
+// Canasta: paquete + extras -> WhatsApp (atiende el bot)
+const extrasSel=new Set();
+function pintarCanasta(){
+ const paq=document.querySelector('input[name="paquete"]:checked');
+ const partes=[]; if(paq)partes.push(paq.value); extrasSel.forEach(e=>partes.push(e));
+ document.getElementById("canasta-resumen").textContent=partes.length?("Elegiste: "+partes.join(" + ")):"Todavía no eliges paquete ni extras.";
+ const msg=partes.length?("Hola Gym Market, quiero cotizar: "+partes.join(" + ")+"."):"Hola Gym Market, quiero cotizar un gimnasio completo.";
+ document.getElementById("canasta-wa").href=wa(msg);
+}
+document.querySelectorAll('input[name="paquete"]').forEach(r=>r.addEventListener("change",pintarCanasta));
+document.querySelectorAll(".btn-extra").forEach(b=>b.addEventListener("click",()=>{
+ const e=b.dataset.extra;
+ if(extrasSel.has(e)){extrasSel.delete(e);b.textContent="Agregar";}
+ else{extrasSel.add(e);b.textContent="Agregado ✓ (quitar)";}
+ pintarCanasta();
+}));
+pintarCanasta();
