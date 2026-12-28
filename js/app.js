@@ -238,3 +238,15 @@ document.querySelectorAll(".btn-extra").forEach(b=>b.addEventListener("click",()
  pintarCanasta();
 }));
 pintarCanasta();
+
+// Ver catálogo de cada extra
+document.querySelectorAll("[data-ver-extra]").forEach(a=>a.addEventListener("click",e=>{
+ e.preventDefault();
+ document.querySelectorAll(".extra-detalle").forEach(d=>d.hidden=true);
+ const d=document.getElementById("extra-"+a.dataset.verExtra); d.hidden=false; d.scrollIntoView({behavior:"smooth"});
+}));
+document.querySelectorAll("[data-volver-extras]").forEach(a=>a.addEventListener("click",e=>{
+ e.preventDefault();
+ document.querySelectorAll(".extra-detalle").forEach(d=>d.hidden=true);
+ document.getElementById("extras").scrollIntoView({behavior:"smooth"});
+}));
