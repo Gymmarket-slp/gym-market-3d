@@ -466,3 +466,9 @@ body.extra-abierto .portada,body.extra-abierto .franja-marcas,body.extra-abierto
 
 .paquete{display:none;max-width:1100px;margin:30px auto;padding:24px}
 body[data-linea]:not([data-linea=""]) .paquete{display:block}
+
+/* Extras solo en inicio, nunca dentro de un paquete */
+body[data-linea]:not([data-linea=""]) .extras{display:none!important}
+/* Canasta fija abajo, tipo Mercado Libre */
+.canasta{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+body{padding-bottom:190px}
