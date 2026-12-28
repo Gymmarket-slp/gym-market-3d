@@ -251,3 +251,12 @@ document.querySelectorAll("[data-volver-extras]").forEach(a=>a.addEventListener(
  document.body.classList.remove("extra-abierto");
  document.getElementById("extras").scrollIntoView({behavior:"smooth"});
 }));
+
+// Todo el cuadrito del extra abre su apartado (menos el botón Agregar)
+document.querySelectorAll(".extra-card").forEach(card=>{
+ card.style.cursor="pointer";
+ card.addEventListener("click",e=>{
+  if(e.target.closest(".btn-extra"))return;
+  card.querySelector("[data-ver-extra]").click();
+ });
+});
