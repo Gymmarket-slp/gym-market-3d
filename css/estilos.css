@@ -455,3 +455,8 @@ body[data-vista="catalogo"][data-linea=""] .lineas{margin-top:136px}
 .canasta .btn{width:auto;margin-top:10px}
 @media(min-width:860px){.extras-grid{grid-template-columns:repeat(3,1fr)}}
 body[data-vista="como"] .extras,body[data-vista="preguntas"] .extras,body[data-vista="contacto"] .extras{display:none}
+
+.extra-card h3 a{color:inherit;text-decoration:none}
+.extra-detalle{max-width:1100px;margin:30px auto;padding:0 16px}
+.extra-detalle h2{font-size:clamp(28px,5vw,44px);margin:10px 0}
+.extra-detalle p{color:var(--gris);line-height:1.55;max-width:640px}
