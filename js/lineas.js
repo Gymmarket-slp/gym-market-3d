@@ -14,7 +14,7 @@ const LINEAS=[
   "nombre": "Blue Edition Pro",
   "colores": "Azul con blanco",
   "texto": "Un gimnasio completo en azul con blanco, con equipo de fuerza, cardio y peso libre.",
-  "foto": "fotos/incline-press-hammer.webp",
+  "foto": "img/estilo-blue-maquina.webp",
   "tipoFoto": "maquina"
  }
 ];

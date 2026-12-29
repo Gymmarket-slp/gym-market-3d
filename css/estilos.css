@@ -594,3 +594,16 @@ body:not(.buscando) main section:not(.abierta) .tarjeta{scroll-snap-align:start}
 @media(min-width:860px){.portada-foto{object-position:right 40%}.portada:after{background:linear-gradient(90deg,rgba(10,12,16,.94) 0%,rgba(10,12,16,.84) 40%,rgba(10,12,16,.35) 62%,rgba(10,12,16,.08) 80%)}}
 main section h2 .conteo{white-space:nowrap}
 @media(max-width:480px){main section .fila-cabeza h2{font-size:25px;letter-spacing:0}.conteo{font-size:18px}}
+
+/* v56: la misma máquina, más grande y apoyada en el piso de la tarjeta */
+.linea-img.es-maquina,.promo-foto{background:linear-gradient(to bottom,#FFFFFF 0%,#F4F6F9 58%,#E3E8EF 84%,#D3DBE6 100%)}
+.linea-img.es-maquina img{padding:16px 12px 0;object-fit:contain;object-position:50% 100%}
+.linea-azul .linea-img.es-maquina{background:linear-gradient(to bottom,#FFFFFF 0%,#F3F6FB 55%,#DCE6F6 82%,#BFD1F0 100%)}
+@media(max-width:859px){.linea-azul{min-height:430px}.promo{grid-template-rows:260px 1fr}.promo-foto{height:260px}}
+.promo-foto{align-items:flex-end;overflow:hidden}
+.promo-foto img{max-height:none!important;max-width:none;width:100%;height:100%;padding:16px 14px 0;object-fit:contain;object-position:50% 100%}
+@media(min-width:860px){.linea-azul .linea-img.es-maquina{bottom:112px}.linea-azul .linea-info{min-height:112px;padding-top:14px;padding-bottom:18px}.linea{min-height:500px}.promo-foto{position:relative}.promo-foto img{position:absolute;inset:0;padding:22px 24px 0}}
+@media(min-width:1100px){.linea{min-height:clamp(540px,38vw,700px)}.linea-azul .linea-img.es-maquina{bottom:150px}.linea-azul .linea-info{min-height:150px}}
+.linea-img.es-maquina,.linea-azul .linea-img.es-maquina,.promo-foto{box-shadow:inset 0 0 0 1px #DFE4EB}
+.linea-img.es-maquina,.promo-foto{border-radius:18px 18px 0 0}
+@media(min-width:860px){.promo-foto{border-radius:0 18px 18px 0}.promos .promo-foto img[src*="peso-libre"]{object-position:50% 78%}}
