@@ -48,6 +48,17 @@ addEventListener("scroll",()=>{if(scrollY<main.offsetTop-innerHeight*0.45){menu.
  document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar();});
 })();
 const modal=document.getElementById("modal");let actual=null;
+// Extras: si tienen productos, su apartado muestra un catálogo igual al de los gimnasios
+const PRODUCTOS=[];
+Object.entries(EXTRAS_CATALOGO).forEach(([k,x])=>{
+ const ps=x.productos.filter(p=>p.foto),d=document.getElementById("extra-"+k),card=document.querySelector(`.extra-card[data-extra-id="${k}"]`);
+ if(x.portada){card.classList.add("con-foto");card.querySelector(".extra-icono").insertAdjacentHTML("beforebegin",`<a class="extra-foto" href="#/extra-${k}" tabindex="-1" aria-hidden="true"><img src="${x.portada}" alt="" loading="lazy"></a>`);}
+ if(!ps.length)return;
+ d.classList.add("con-productos");card.querySelector('a[href^="#/extra-"]:not(.extra-foto)').textContent="Ver productos";d.querySelector(".conteo").textContent=ps.length;
+ ps.forEach(p=>{const m={...p,tipo:"accesorio",extra:k,paquete:x.paquete};PRODUCTOS.push(m);
+  const t=document.createElement("article");t.className="tarjeta";t.innerHTML=`<button class="tarjeta-abrir" type="button"><div class="foto-wrap"><img alt="${p.nombre}" loading="lazy"></div><h3>${p.nombre}</h3><p class="marca">${p.marca||""}</p></button>`;
+  cargarFoto(t.querySelector("img"),p.foto);t.querySelector("button").onclick=()=>abrir(m,true);d.querySelector(".grid").appendChild(t);});
+});
 function abrir(m,push){
  if(window.resetZoom)resetZoom();
  actual=m;const foto=document.getElementById("m-foto");
@@ -64,13 +75,14 @@ function abrir(m,push){
   car.innerHTML="<ul>"+m.caracteristicas.map(c=>`<li>${c}</li>`).join("")+"</ul>";
  else car.innerHTML="";
  document.getElementById("visor").style.display="none";document.getElementById("m-3d").style.display=m.modelo3d?"":"none";
- const mwa=document.getElementById("m-wa");mwa.textContent="Preguntar por WhatsApp";mwa.href=wa(`Hola Gym Market, tengo una duda sobre ${m.nombre}${m.marca?" "+m.marca:""}${lineaActual?", del gimnasio completo "+LINEAS.find(l=>l.id===lineaActual).nombre:""}.`);
- if(lineaActual)document.getElementById("m-incluida").textContent="Incluida en "+LINEAS.find(l=>l.id===lineaActual).nombre;
+ const mwa=document.getElementById("m-wa");mwa.textContent="Preguntar por WhatsApp";mwa.href=wa(`Hola Gym Market, tengo una duda sobre ${m.nombre}${m.marca?" "+m.marca:""}${m.extra?", del "+m.paquete.toLowerCase():lineaActual?", del gimnasio completo "+LINEAS.find(l=>l.id===lineaActual).nombre:""}.`);
+ [["m-l1-titulo","m-l1"],["m-l2-titulo","m-l2"]].forEach(([t,p])=>{const v=!document.getElementById(p).textContent;document.getElementById(t).hidden=v;document.getElementById(p).hidden=v;});car.previousElementSibling.hidden=!car.innerHTML;
+ document.getElementById("m-incluida").textContent=m.extra?"Parte del "+m.paquete.toLowerCase():lineaActual?"Incluida en "+LINEAS.find(l=>l.id===lineaActual).nombre:"";pintarBotones();
  modal.classList.add("abierto");document.body.style.overflow="hidden";modal.scrollTop=0;
  if(push)history.pushState({modal:true},"","#"+m.id);
 }
 function cerrar(){modal.classList.remove("abierto");document.body.style.overflow="";if(window.resetZoom)resetZoom();}
-function cerrarModal(){if(history.state&&history.state.modal)history.back();else{cerrar();history.replaceState(null,"","#/linea-"+(lineaActual||LINEAS[0].id));}}
+function cerrarModal(){if(history.state&&history.state.modal)history.back();else{cerrar();history.replaceState(null,"",actual&&actual.extra?"#/extra-"+actual.extra:"#/linea-"+(lineaActual||LINEAS[0].id));}}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("abierto"))cerrarModal();});
 modal.addEventListener("click",e=>{if(e.target===modal)cerrarModal();});
 document.getElementById("m-cerrar").onclick=cerrarModal;
@@ -200,7 +212,8 @@ function alternar(c){lista.has(c)?lista.delete(c):poner(c);pintarCotizacion();}
 function boton(b,c,texto){const si=lista.has(c);b.classList.toggle("puesto",si);b.setAttribute("aria-pressed",String(si));b.textContent=si?(c[0]==="g"?"Gimnasio agregado ✓":"Agregado ✓"):texto;}
 function pintarBotones(){
  document.querySelectorAll(".btn-extra").forEach(b=>boton(b,"e-"+b.dataset.extra,b.closest(".extra-detalle")?"Agregar a mi cotización":"Agregar"));
- if(lineaActual)["linea-agregar","m-agregar"].forEach(i=>boton($(i),claveLinea(),"Agregar gimnasio completo"));
+ if(actual&&actual.extra)boton($("m-agregar"),"e-"+actual.paquete,"Agregar a mi cotización");
+ if(lineaActual)["linea-agregar","linea-agregar-final","m-agregar"].forEach(i=>boton($(i),claveLinea(),"Agregar gimnasio completo"));
 }
 const orden=()=>[...lista].sort((a,b)=>(b[0]==="g")-(a[0]==="g"));
 function enlaceCot(){const c=$("cot-ciudad").value.trim();
@@ -222,15 +235,15 @@ $("cot-lista").addEventListener("click",e=>{const li=e.target.closest("li"),b=e.
 $("cot-extras").addEventListener("click",e=>{const b=e.target.closest("[data-sumar]");if(b)alternar("e-"+b.dataset.sumar);});
 $("cot-ciudad").addEventListener("input",enlaceCot);
 $("cot-vaciar").addEventListener("click",()=>{lista.clear();pintarCotizacion();window.scrollTo({top:0,behavior:"instant"});});
-$("linea-agregar").addEventListener("click",()=>alternar(claveLinea()));
-$("m-agregar").addEventListener("click",()=>alternar(claveLinea()));
+["linea-agregar","linea-agregar-final"].forEach(i=>$(i).addEventListener("click",()=>alternar(claveLinea())));
+$("m-agregar").addEventListener("click",()=>alternar(actual&&actual.extra?"e-"+actual.paquete:claveLinea()));
 document.querySelectorAll(".btn-extra").forEach(b=>b.addEventListener("click",()=>alternar("e-"+b.dataset.extra)));
 
 // Vistas separadas: el menú abre otra vista, sin deslizar por la principal
 (function(){
  const rutas={"#/inicio":"inicio","#/catalogo":"catalogo","#/como-trabajamos":"como","#/preguntas":"preguntas","#/contacto":"contacto","#/cotizacion":"cotizacion","#inicio":"inicio","#catalogo":"catalogo","#como":"como","#preguntas":"preguntas","":"inicio","#":"inicio"};
  const vistas={como:document.querySelector(".vista-como"),preguntas:document.querySelector(".vista-preguntas"),contacto:document.querySelector(".vista-contacto"),cotizacion:document.querySelector(".vista-cotizacion")};
- let vistaActual=null;const detalles=document.querySelectorAll(".extra-detalle");
+ let vistaActual=null,extraVisto="",extraAnterior="";const detalles=document.querySelectorAll(".extra-detalle");
  function mostrar(vista,desplazar){
   const cambio=vista!==vistaActual;vistaActual=vista;
   document.body.dataset.vista=vista;
@@ -240,20 +253,22 @@ document.querySelectorAll(".btn-extra").forEach(b=>b.addEventListener("click",()
   const titulos={inicio:"Gym Market | Gimnasios completos",catalogo:"Gimnasios completos | Gym Market",como:"Cómo trabajamos | Gym Market",preguntas:"Preguntas frecuentes | Gym Market",contacto:"Contacto | Gym Market",cotizacion:"Mi cotización | Gym Market"};
   pintarBotones();pintarBarra();requestAnimationFrame(ajustarFilas);
   document.title=titulos[vista]||titulos.inicio;
-  detalles.forEach(d=>{d.hidden=vista!=="extra"||"#/"+d.id!==location.hash;});
-  if(desplazar&&(cambio||vista==="extra"))window.scrollTo({top:0,behavior:"instant"});
+  detalles.forEach(d=>{d.hidden=vista!=="extra"||d.id!==extraVisto;});
+  if(desplazar&&(cambio||vista==="extra"&&extraVisto!==extraAnterior))window.scrollTo({top:0,behavior:"instant"});
  }
  function ruta(){
   cerrarMenu();
   const h=location.hash;
   const m=MAQUINAS.find(x=>"#"+x.id===h);
   if(m){ponerLinea(lineaActual&&esDe(m,lineaActual)?lineaActual:LINEAS_ORDEN.find(l=>esDe(m,l.id)).id);mostrar("catalogo",false);abrir(m,false);return;}
+  const pe=PRODUCTOS.find(x=>"#"+x.id===h);
+  if(pe){ponerLinea(null);extraAnterior=extraVisto;extraVisto="extra-"+pe.extra;mostrar("extra",false);abrir(pe,false);return;}
   cerrar();
   const lin=LINEAS.find(l=>h==="#/linea-"+l.id);
   if(lin){const otra=lin.id!==lineaActual;ponerLinea(lin.id);mostrar("catalogo",true);document.title=lin.nombre+" | Gym Market";if(otra)window.scrollTo({top:0,behavior:"instant"});return;}
   if(Object.prototype.hasOwnProperty.call(rutas,h)){ponerLinea(null);mostrar(rutas[h],true);return;}
   const extra=h.startsWith("#/extra-")&&document.getElementById(h.slice(2));
-  if(extra){ponerLinea(null);mostrar("extra",true);document.title=extra.querySelector("h1").textContent+" | Gym Market";return;}
+  if(extra){ponerLinea(null);extraAnterior=extraVisto;extraVisto=extra.id;mostrar("extra",true);document.title=extra.querySelector("h1").textContent+" | Gym Market";return;}
   if(h==="#/extras"){ponerLinea(null);mostrar("inicio",false);requestAnimationFrame(()=>document.getElementById("extras").scrollIntoView({behavior:"instant"}));return;}
   const sec=document.getElementById(h.slice(1));
   if(sec&&sec.closest("main")){if(!lineaActual||!sec.offsetParent&&sec.style.display==="none")ponerLinea(LINEAS.find(l=>[...sec.querySelectorAll(".tarjeta")].some(t=>t.dataset.lineas.split(" ").includes(l.id))).id);mostrar("catalogo",false);requestAnimationFrame(()=>sec.scrollIntoView({behavior:"instant"}));return;}
