@@ -21,7 +21,7 @@ SECCIONES.forEach(sec=>{
   const b=document.createElement("article");b.className="tarjeta";
   b.innerHTML=`<button class="tarjeta-abrir" type="button">${m.modelo3d?`<span class="badge3d">3D</span>`:""}${m.foto?`<div class="foto-wrap"><img ${(sec!==SECCIONES[0]||idx>=4)?'loading="lazy"':""} alt="${m.nombre}${m.marca?" "+m.marca:""}"></div>`:`<div class="sin-foto">Foto próximamente</div>`}<h3>${m.nombre}</h3><p class="marca">${m.marca||""}</p></button>`;
   if(m.foto)cargarFoto(b.querySelector("img"),m.foto);
-  b.dataset.buscar=(m.nombre+' '+(m.marca||'')+' '+(m.buscar||'')).toLowerCase();b.dataset.lineas=LINEAS.filter(l=>esDe(m,l.id)).map(l=>l.id).join(" ");b.querySelector(".tarjeta-abrir").onclick=()=>abrir(m,true);grid.appendChild(b);
+  b.dataset.buscar=(m.nombre+' '+(m.marca||'')+' '+(m.buscar||'')+' '+m.seccion+' '+(m.ejercicio||m.uso||'')).toLowerCase();b.dataset.lineas=LINEAS.filter(l=>esDe(m,l.id)).map(l=>l.id).join(" ");b.querySelector(".tarjeta-abrir").onclick=()=>abrir(m,true);grid.appendChild(b);
  });
  main.appendChild(s);
 });
@@ -74,14 +74,14 @@ function abrir(m,push){
  if(m.caracteristicas&&m.caracteristicas.length)
   car.innerHTML="<ul>"+m.caracteristicas.map(c=>`<li>${c}</li>`).join("")+"</ul>";
  else car.innerHTML="";
- document.getElementById("visor").style.display="none";document.getElementById("m-3d").style.display=m.modelo3d?"":"none";
+ cerrar3D();document.getElementById("m-3d").style.display=m.modelo3d?"":"none";
  const mwa=document.getElementById("m-wa");mwa.textContent="Preguntar por WhatsApp";mwa.href=wa(`Hola Gym Market, tengo una duda sobre ${m.nombre}${m.marca?" "+m.marca:""}${m.extra?", del "+m.paquete.toLowerCase():lineaActual?", del gimnasio completo "+LINEAS.find(l=>l.id===lineaActual).nombre:""}.`);
  [["m-l1-titulo","m-l1"],["m-l2-titulo","m-l2"]].forEach(([t,p])=>{const v=!document.getElementById(p).textContent;document.getElementById(t).hidden=v;document.getElementById(p).hidden=v;});car.previousElementSibling.hidden=!car.innerHTML;
  document.getElementById("m-incluida").textContent=m.extra?"Parte del "+m.paquete.toLowerCase():lineaActual?"Incluida en "+LINEAS.find(l=>l.id===lineaActual).nombre:"";pintarBotones();
  modal.classList.add("abierto");document.body.style.overflow="hidden";modal.scrollTop=0;
  if(push)history.pushState({modal:true},"","#"+m.id);
 }
-function cerrar(){modal.classList.remove("abierto");document.body.style.overflow="";if(window.resetZoom)resetZoom();}
+function cerrar(){cerrar3D();modal.classList.remove("abierto");document.body.style.overflow="";if(window.resetZoom)resetZoom();}
 function cerrarModal(){if(history.state&&history.state.modal)history.back();else{cerrar();history.replaceState(null,"",actual&&actual.extra?"#/extra-"+actual.extra:"#/linea-"+(lineaActual||LINEAS[0].id));}}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("abierto"))cerrarModal();});
 modal.addEventListener("click",e=>{if(e.target===modal)cerrarModal();});
@@ -101,10 +101,10 @@ document.getElementById("m-cerrar").onclick=cerrarModal;
   const mx=media.clientWidth*(esc-1)/2+40,my=media.clientHeight*(esc-1)/2+40;
   tx=Math.min(mx,Math.max(-mx,tx));ty=Math.min(my,Math.max(-my,ty));};
  const centro=e=>{const r=media.getBoundingClientRect();return{x:e.clientX-r.left-r.width/2,y:e.clientY-r.top-r.height/2};};
- media.addEventListener("wheel",e=>{e.preventDefault();const c=centro(e),antes=esc;
+ media.addEventListener("wheel",e=>{if(media.classList.contains("en3d"))return;e.preventDefault();const c=centro(e),antes=esc;
   esc*=e.deltaY<0?1.15:1/1.15;limitar();
   tx=c.x-(c.x-tx)*(esc/antes);ty=c.y-(c.y-ty)*(esc/antes);limitar();aplicar();},{passive:false});
- media.addEventListener("pointerdown",e=>{media.setPointerCapture(e.pointerId);
+ media.addEventListener("pointerdown",e=>{if(media.classList.contains("en3d"))return;media.setPointerCapture(e.pointerId);
   pts.set(e.pointerId,{x:e.clientX,y:e.clientY});movido=false;
   ini={esc,tx,ty,pts:[...pts.values()]};});
  media.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId)||!ini)return;
@@ -118,13 +118,13 @@ document.getElementById("m-cerrar").onclick=cerrarModal;
    if(Math.hypot(ahora[0].x-ini.pts[0].x,ahora[0].y-ini.pts[0].y)>6)movido=true;
   }
   limitar();aplicar();});
- const soltar=e=>{const eraToque=pts.size===1&&!movido;pts.delete(e.pointerId);
+ const soltar=e=>{if(!pts.has(e.pointerId))return;const eraToque=pts.size===1&&!movido;pts.delete(e.pointerId);
   ini=pts.size?{esc,tx,ty,pts:[...pts.values()]}:null;
   if(eraToque&&e.pointerType!=="mouse"){/* doble toque abajo */}
   if(eraToque&&e.pointerType==="mouse"){esc=esc>1?1:2.5;limitar();aplicar();}};
  media.addEventListener("pointerup",soltar);media.addEventListener("pointercancel",soltar);
  let ultimoToque=0;
- media.addEventListener("touchend",e=>{if(e.touches.length)return;const ahora=Date.now();
+ media.addEventListener("touchend",e=>{if(media.classList.contains("en3d"))return;if(e.touches.length)return;const ahora=Date.now();
   if(ahora-ultimoToque<320&&!movido){esc=esc>1?1:2.5;limitar();aplicar();ultimoToque=0;}
   else ultimoToque=ahora;},{passive:true});
  media.addEventListener("dblclick",e=>e.preventDefault());
@@ -137,7 +137,7 @@ function filtrar(){
   let n=0,enLinea=0;
   s.querySelectorAll(".tarjeta").forEach(t=>{
    const suya=!lineaActual||t.dataset.lineas.split(" ").includes(lineaActual);if(suya)enLinea++;
-   const ver=suya&&sinAcento(t.dataset.buscar).includes(q);t.style.display=ver?"":"none";if(ver)n++;});
+   const ver=suya&&q.split(/\s+/).every(p=>sinAcento(t.dataset.buscar).includes(p));t.style.display=ver?"":"none";if(ver)n++;});
   s.style.display=n?"":"none";if(n)visibles++;total+=enLinea;
   s.querySelector(".conteo").textContent=n;
   const a=menu.querySelector(`a[data-sec="${s.id}"]`);if(a)a.style.display=enLinea?"":"none";});
@@ -160,27 +160,21 @@ function ponerLinea(id){
  document.getElementById("linea-wa").href=wa(`Hola Gym Market, quiero cotizar el gimnasio completo ${l.nombre}.`);
  filtrar();
 }
-// 3D listo: solo si modelo3d
+// 3D: se carga solo cuando el cliente lo pide y se apaga al cerrar la ficha
+let vista3d=null,turno3d=0;
+function cerrar3D(){turno3d++;if(vista3d){vista3d();vista3d=null;}const v=document.getElementById("visor");v.innerHTML="";v.style.display="none";document.getElementById("m-media").classList.remove("en3d");document.getElementById("visor-ayuda").hidden=true;document.getElementById("m-3d").textContent="Ver en 3D";}
 document.getElementById("m-3d").onclick=async()=>{
- const visor=document.getElementById("visor"),foto=document.getElementById("m-foto");
- visor.style.display="block";foto.style.display="none";
+ const media=document.getElementById("m-media"),visor=document.getElementById("visor"),foto=document.getElementById("m-foto"),btn=document.getElementById("m-3d");
+ if(media.classList.contains("en3d")){cerrar3D();foto.style.display="block";return;}
+ if(window.resetZoom)resetZoom();
+ const turno=++turno3d,m=actual;media.classList.add("en3d");visor.style.display="block";foto.style.display="none";btn.textContent="Ver foto";modal.scrollTo({top:0,behavior:"smooth"});
  visor.innerHTML='<p class="visor-msg">Cargando modelo 3D…</p>';
  try{
-  const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
-  const {OrbitControls}=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js");
-  const {GLTFLoader}=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js");
-  visor.innerHTML="";const scene=new THREE.Scene();scene.background=new THREE.Color(0xf7f9fb);
-  const cam=new THREE.PerspectiveCamera(45,visor.clientWidth/visor.clientHeight,.1,100);
-  const ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(visor.clientWidth,visor.clientHeight);visor.appendChild(ren.domElement);
-  scene.add(new THREE.HemisphereLight(0xffffff,0x888888,1.2));
-  const luz=new THREE.DirectionalLight(0xffffff,1.5);luz.position.set(3,5,4);scene.add(luz);
-  const gltf=await new GLTFLoader().loadAsync(actual.modelo3d);
-  const box=new THREE.Box3().setFromObject(gltf.scene),centro=box.getCenter(new THREE.Vector3()),tam=box.getSize(new THREE.Vector3());
-  gltf.scene.position.sub(centro);const esc=2.4/Math.max(tam.x,tam.y,tam.z);gltf.scene.scale.setScalar(esc);
-  scene.add(gltf.scene);cam.position.set(0,1,4.5);
-  const ctl=new OrbitControls(cam,ren.domElement);ctl.enableDamping=true;
-  (function anim(){requestAnimationFrame(anim);ctl.update();ren.render(scene,cam);})();
- }catch(err){visor.innerHTML='<p class="visor-msg">No se pudo cargar el modelo 3D. Escríbenos por WhatsApp.</p>';}
+  const {montar}=await import("./visor3d.js?v=63");
+  const quitar=await montar(visor,m.modelo3d,p=>{const t=visor.querySelector(".visor-msg");if(t&&turno===turno3d)t.textContent=`Cargando modelo 3D… ${p}%`;},()=>turno===turno3d);
+  if(turno!==turno3d){if(quitar)quitar();return;}
+  vista3d=quitar;document.getElementById("visor-ayuda").hidden=false;
+ }catch(err){if(turno===turno3d)visor.innerHTML='<p class="visor-msg">No se pudo cargar el modelo 3D. Toca "Ver foto" o escríbenos por WhatsApp.</p>';}
 };
 
 const waF=document.querySelector(".wa-flotante");const waScroll=()=>waF.classList.toggle("visible",scrollY>window.innerHeight*0.55);addEventListener("scroll",waScroll,{passive:true});waScroll();

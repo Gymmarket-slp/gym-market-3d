@@ -631,3 +631,10 @@ main section h2 .conteo{white-space:nowrap}
 .extra-card .btn-extra{position:relative;z-index:2}
 .extra-card:active{border-color:var(--azul)}
 @media(hover:hover){.extra-card:hover{border-color:var(--azul);box-shadow:0 10px 24px rgba(17,19,24,.08);transform:translateY(-2px)}}
+
+/* v63: visor 3D */
+#visor{background:linear-gradient(to bottom,#FFFFFF 0%,#F4F6F9 60%,#DEE5EE 100%);border-radius:16px;height:min(56vh,460px)}
+#visor canvas{display:block;border-radius:16px;touch-action:none;cursor:grab}#visor canvas:active{cursor:grabbing}
+.modal-media.en3d{cursor:default}.modal-media.en3d .zoom-btn{display:none}
+.visor-ayuda{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:13px;font-weight:600;color:var(--gris);pointer-events:none}
+@media(min-width:860px){#visor{height:min(70vh,620px)}}

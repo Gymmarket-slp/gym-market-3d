@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="theme-color" content="#111318">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=62">
+<link rel="stylesheet" href="css/estilos.css?v=63">
 </head><body>
 <header><a class="logo-inicio" href="#/inicio" aria-label="Gym Market, ir al inicio"><img class="logo" src="img/logo-horizontal-negro.png" alt="Gym Market"></a><nav class="header-nav" aria-label="Menú principal"><a href="#/catalogo">Gimnasios</a><a href="#/como-trabajamos">Cómo trabajamos</a><a href="#/preguntas">Preguntas frecuentes</a><a href="#/contacto">Contacto</a></nav><div class="header-acciones"><a class="btn btn-azul btn-cotizar" href="#/catalogo" data-cotizar>Cotizar</a><a class="btn-carrito" href="#/cotizacion" aria-label="Mi cotización"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.200l2.300 11h10l2-8H6"/><circle cx="9" cy="19.500" r="1.400"/><circle cx="16.500" cy="19.500" r="1.400"/></svg><span class="carrito-num" id="carrito-num" hidden></span></a><button class="btn-menu" id="btn-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="panel-menu"><span></span><span></span><span></span></button></div>
 <nav class="panel-menu" id="panel-menu" aria-label="Menú principal" aria-hidden="true">
@@ -118,7 +118,7 @@
 <a class="wa-flotante" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp" data-wa="Hola Gym Market, quiero cotizar equipo para mi gimnasio."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg></a>
 <div class="modal" id="modal"><div class="contenido">
 <button class="cerrar" id="m-cerrar" aria-label="Cerrar">✕</button>
-<div class="modal-media" id="m-media"><img class="grande" id="m-foto" alt=""><div id="visor"><p class="visor-msg">Cargando modelo 3D…</p></div><button class="zoom-btn" id="m-zoom" type="button" aria-label="Hacer zoom a la foto"><svg class="icono-mas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 8v5M8 10.5h5"/></svg><svg class="icono-menos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5h5"/></svg></button></div>
+<div class="modal-media" id="m-media"><img class="grande" id="m-foto" alt=""><div id="visor"></div><p class="visor-ayuda" id="visor-ayuda" hidden>Arrastra para girar · Pellizca para acercar</p><button class="zoom-btn" id="m-zoom" type="button" aria-label="Hacer zoom a la foto"><svg class="icono-mas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 8v5M8 10.5h5"/></svg><svg class="icono-menos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5h5"/></svg></button></div>
 <div class="modal-texto">
 <h2 id="m-nombre"></h2><p class="marca-modal" id="m-marca"></p>
 <h4 id="m-l1-titulo">Ejercicio</h4><p id="m-l1"></p>
@@ -130,5 +130,6 @@
 <button class="btn btn-linea" id="m-3d" style="display:none">Ver en 3D</button>
 <a class="btn btn-linea" id="m-wa" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
 </div></div></div></div>
-<script src="js/catalogo.js?v=62"></script><script src="js/lineas.js?v=62"></script><script src="js/extras.js?v=62"></script><script src="js/app.js?v=62"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script src="js/catalogo.js?v=63"></script><script src="js/lineas.js?v=63"></script><script src="js/extras.js?v=63"></script><script src="js/app.js?v=63"></script>
 </body></html>
