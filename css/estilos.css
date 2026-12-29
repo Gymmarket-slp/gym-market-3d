@@ -620,3 +620,5 @@ main section h2 .conteo{white-space:nowrap}
 .extra-card.con-foto .extra-icono{display:none}
 .extra-card.con-foto>:is(h3,p,.extra-acciones){margin-left:22px;margin-right:22px}.extra-card.con-foto h3{margin-top:22px}.extra-card.con-foto .extra-acciones{margin-bottom:24px}
 @media(min-width:1100px){.extra-foto{height:300px}}
+/* Azul con blanco sin tocar el borde */
+.linea-azul .linea-info{padding-top:26px;justify-content:center}
