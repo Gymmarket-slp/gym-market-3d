@@ -622,3 +622,4 @@ main section h2 .conteo{white-space:nowrap}
 @media(min-width:1100px){.extra-foto{height:300px}}
 /* Azul con blanco sin tocar el borde */
 .linea-azul .linea-info{padding-top:26px;justify-content:center}
+@media(max-width:859px){.linea-azul .linea-info{min-height:128px;padding:18px 22px;justify-content:center}}
