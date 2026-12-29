@@ -623,3 +623,4 @@ main section h2 .conteo{white-space:nowrap}
 /* Azul con blanco sin tocar el borde */
 .linea-azul .linea-info{padding-top:26px;justify-content:center}
 @media(max-width:859px){.linea-azul .linea-info{min-height:128px;padding:18px 22px;justify-content:center}}
+@media(min-width:860px){.linea-azul .linea-img.es-maquina{bottom:140px}.linea-azul .linea-info{min-height:140px;padding:24px 34px;justify-content:center}}
