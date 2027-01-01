@@ -170,7 +170,7 @@ document.getElementById("m-3d").onclick=async()=>{
  const turno=++turno3d,m=actual;media.classList.add("en3d");visor.style.display="block";foto.style.display="none";btn.textContent="Ver foto";modal.scrollTo({top:0,behavior:"smooth"});
  visor.innerHTML='<p class="visor-msg">Cargando modelo 3D…</p>';
  try{
-  const {montar}=await import("./visor3d.js?v=63");
+  const {montar}=await import("./visor3d.js?v=64");
   const quitar=await montar(visor,m.modelo3d,p=>{const t=visor.querySelector(".visor-msg");if(t&&turno===turno3d)t.textContent=`Cargando modelo 3D… ${p}%`;},()=>turno===turno3d);
   if(turno!==turno3d){if(quitar)quitar();return;}
   vista3d=quitar;document.getElementById("visor-ayuda").hidden=false;

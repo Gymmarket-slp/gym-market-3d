@@ -5,8 +5,8 @@ const LINEAS=[
   "id": "negra",
   "nombre": "Black Edition Basic",
   "colores": "Negro con blanco",
-  "texto": "Un gimnasio completo en negro con blanco, de estilo sobrio y moderno.",
-  "foto": "",
+  "texto": "Un gimnasio completo en negro con blanco, con equipo de fuerza, cardio y peso libre.",
+  "foto": "img/black-edition.webp",
   "tipoFoto": "general"
  },
  {
