@@ -7,7 +7,7 @@ const LINEAS=[
   "colores": "Negro con blanco",
   "texto": "Un gimnasio completo en negro con blanco, con equipo de fuerza, cardio y peso libre.",
   "foto": "img/black-edition.webp",
-  "tipoFoto": "general"
+  "tipoFoto": "maquina"
  },
  {
   "id": "azul",
