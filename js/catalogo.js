@@ -1419,5 +1419,34 @@ const MAQUINAS=[
  "ejercicio": "Caminar, trotar o correr",
  "musculos": "Piernas y sistema cardiovascular",
  "caracteristicas": []
+ },
+ {
+ "id": "black-jaula-crossover",
+ "buscar": "jaula, crossover, poleas, dominadas",
+ "nombre": "Cable Crossover",
+ "marca": "",
+ "seccion": "Espalda",
+ "tipo": "maquina",
+ "linea": "negra",
+ "foto": "fotos/black/black-jaula-crossover.webp",
+ "modelo3d": "",
+ "ejercicio": "Cruce de poleas y dominadas",
+ "musculos": "Espalda, pecho y brazo",
+ "caracteristicas": []
+ },
+ {
+ "id": "black-remo-sentado-polea",
+ "buscar": "remo sentado, polea, espalda",
+ "nombre": "Seated Cable Row",
+ "marca": "",
+ "seccion": "Espalda",
+ "tipo": "maquina",
+ "linea": "negra",
+ "foto": "fotos/black/black-remo-sentado-polea.webp",
+ "modelo3d": "",
+ "ejercicio": "Remo sentado en polea",
+ "musculos": "Espalda y brazo",
+ "caracteristicas": []
  }
+
 ];
