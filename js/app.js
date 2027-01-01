@@ -1,8 +1,9 @@
 const WHATSAPP="524444163561";
 const wa=m=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;
 document.querySelectorAll("[data-wa]").forEach(a=>a.href=wa(a.dataset.wa));
+document.getElementById("anio").textContent=new Date().getFullYear();
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-function cargarFoto(img,path){img.onerror=()=>{img.onerror=null;img.alt="Foto próximamente";};img.src=path;}
+function cargarFoto(img,path){img.onerror=()=>{img.onerror=null;img.alt="Foto próximamente";};img.src=path.startsWith("fotos/")?path+"?v=68":path;}
 document.querySelectorAll("img[data-foto]").forEach(i=>cargarFoto(i,i.dataset.foto));
 // Líneas de gimnasio: una máquina sin "linea" es de Blue Edition; "ambas" sale en las dos
 const lineaDe=m=>m.linea||"azul",esDe=(m,l)=>lineaDe(m)==="ambas"||lineaDe(m)===l;
@@ -170,7 +171,7 @@ document.getElementById("m-3d").onclick=async()=>{
  const turno=++turno3d,m=actual;media.classList.add("en3d");visor.style.display="block";foto.style.display="none";btn.textContent="Ver foto";modal.scrollTo({top:0,behavior:"smooth"});
  visor.innerHTML='<p class="visor-msg">Cargando modelo 3D…</p>';
  try{
-  const {montar}=await import("./visor3d.js?v=65");
+  const {montar}=await import("./visor3d.js?v=68");
   const quitar=await montar(visor,m.modelo3d,p=>{const t=visor.querySelector(".visor-msg");if(t&&turno===turno3d)t.textContent=`Cargando modelo 3D… ${p}%`;},()=>turno===turno3d);
   if(turno!==turno3d){if(quitar)quitar();return;}
   vista3d=quitar;document.getElementById("visor-ayuda").hidden=false;
