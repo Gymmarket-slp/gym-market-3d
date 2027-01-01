@@ -1405,5 +1405,19 @@ const MAQUINAS=[
  "ejercicio": "Almacenamiento de discos olímpicos",
  "musculos": "Peso libre",
  "caracteristicas": []
-}
+},
+ {
+ "id": "black-caminadora",
+ "buscar": "treadmill, banda, caminadora",
+ "nombre": "Treadmill",
+ "marca": "Precor",
+ "seccion": "Cardio",
+ "tipo": "maquina",
+ "linea": "negra",
+ "foto": "fotos/black/black-caminadora.webp",
+ "modelo3d": "",
+ "ejercicio": "Caminar, trotar o correr",
+ "musculos": "Piernas y sistema cardiovascular",
+ "caracteristicas": []
+ }
 ];
